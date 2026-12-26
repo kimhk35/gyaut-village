@@ -58,7 +58,7 @@ test('소풍 사건: 일곱 집에 문장이 하나씩, 큰일이 되는 문장�
   const Y = O.S.s2[4]; assert.equal(new Set(Y.lines.map(l => l[0])).size, 7); const big = Y.lines.filter(l => l[6]); assert.equal(big.length, Y.turns); for (const l of Y.lines) for (const k of ['raw', 'cut', 'mark']) assert.ok(l[5][k], l[1]); assert.ok(big.every(l => l[4]));
 });
 
-test('해외 장면: 역량 열아홉에 장면이 셋씩이고 차시마다 이어진다', () => {
+test('교실 활동 57가지: 힘 열아홉에 활동이 셋씩이고 차시마다 이어진다', () => {
   const O = {}; vm.runInNewContext(fs.readFileSync(path.join(D, 'sources.js'), 'utf8') + fs.readFileSync(path.join(D, 'world.js'), 'utf8') + ';Object.assign(O,{WORLD,WLINK,GIST,SOURCES})', { O });
   assert.equal(Object.keys(O.WORLD).length, 19); for (const w of Object.values(O.WORLD)) assert.equal(w.filter(Boolean).length, 4); for (let n = 1; n <= 12; n++) assert.ok(O.WLINK[n].every(c => O.WORLD[c])); const U = O.SOURCES.flatMap(g => g[2]).map(x => x[2]); for (const u of Object.keys(O.GIST)) assert.ok(U.includes(u), u);
 });
