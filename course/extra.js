@@ -82,7 +82,7 @@ const EXTRA = ({ LV, TITLE, mem, save, seen, show, top, link, moaSays, ask, mixe
     const draw = () => { pick.replaceChildren(...NM.map(([i, t]) => h('button', { 'aria-pressed': String(c === i), onclick: () => { c = i; draw(); } }, t))); list.replaceChildren(...Object.keys(MORE).map(n => { const d = MORE[n][k][c]; return h('section', { class: 'sheet' }, h('h3', {}, d[0]), c === 2 ? [h('ul', { class: 'talk' }, h('li', {}, d[1]), h('li', {}, d[2])), jobline('sides', k)] : wayOf(k, n, c, d[1]), h('p', { class: 'from' }, link(`#${k}/more/${n}`, `${n}차시. ${UNITS[n].name}`, 'quiet'))); })); };
     draw(); show('더 해 보기 모음', top(link('#' + k, '마을'), link(`#${k}/teacher`, '선생님 안내')), h('main', {}, h('h1', {}, '더 해 보기 모음'), h('p', {}, `${LV[k][1]} 차시마다 다섯 가지, 모두 예순 가지입니다. 시간이 남을 때, 창의적 체험활동, 가정 활동으로 골라 쓰세요.`), pick, list, h('button', { class: 'main noprint', onclick: () => print() }, '이 모음 인쇄하기')));
   }
-  const did = (k, w) => w === 1 ? !!score(k, 0) : w === 5 || w === 13 ? !!((box(k).rv || {})[w] || {}).done : ((box(k).pj || {})[w] || []).some(Boolean);
+  const did = (k, w) => (box(k).wk || {})[w] ? true : w === 1 ? !!score(k, 0) : w === 5 || w === 13 ? !!((box(k).rv || {})[w] || {}).done : ((box(k).pj || {})[w] || []).some(Boolean);
   const week = (k, w) => w === 1 ? first(k) : w === 5 || w === 13 ? review(k, w) : project(k, w);
   return { more, moreAll, check, week, words, sheet, look, did };
 };
