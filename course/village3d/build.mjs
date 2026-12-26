@@ -1,0 +1,12 @@
+// 3D 마을을 한 덩어리로 묶는다: node course/village3d/build.mjs → course/village3d/bundle.js
+import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const D = path.dirname(fileURLToPath(import.meta.url)), M = path.join(D, '../../../P04-게임존(Game Zone)/node_modules');
+const { build } = await import(pathToFileURL(path.join(M, 'vite/dist/node/index.js')).href);
+await build({ root: D, configFile: false, logLevel: 'error', publicDir: false, resolve: { alias: [{ find: /^three$/, replacement: path.join(M, 'three/build/three.module.js') }, { find: /^three\/addons\//, replacement: path.join(M, 'three/examples/jsm').replaceAll('\\', '/') + '/' }] }, build: { outDir: path.join(D, 'out'), emptyOutDir: true, minify: true, lib: { entry: path.join(D, 'main.js'), name: 'VILLAGE', formats: ['iife'], fileName: () => 'bundle.js' } } });
+fs.copyFileSync(path.join(D, 'out/bundle.js'), path.join(D, 'bundle.js')); fs.rmSync(path.join(D, 'out'), { recursive: true }); console.log('3D 묶음', (fs.statSync(path.join(D, 'bundle.js')).size / 1024).toFixed(0) + 'KB');
+
+// 차시 머리에 쓸 집마다의 그림: 같은 3D 마을에서 찍는다
+import { createRequire } from 'node:module'; const T = path.join(D, 'shot.html'), L = path.join(D, '../look'); fs.mkdirSync(L, { recursive: true }); if (!fs.existsSync(path.join(L, 'CLAUDE.md'))) fs.writeFileSync(path.join(L, 'CLAUDE.md'), '# look\n\n이 폴더의 그림은 3D 마을에서 자동으로 찍은 집 그림이다. 손으로 고치지 않는다.\n');
+fs.writeFileSync(T, '<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}.v3{width:1440px;height:480px}</style><body><script>' + fs.readFileSync(path.join(D, 'bundle.js'), 'utf8').replaceAll('</script', '<\\/script') + ';const v=VILLAGE.create();document.body.append(v.el)</script>');
+const { chromium } = createRequire(import.meta.url)(path.join(M, 'playwright-core')), b = await chromium.launch({ channel: 'msedge', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1440, height: 480 } }); let kb = 0;
+try { await p.goto(pathToFileURL(T).href); for (const k of ['learn', 'post', 'art', 'secret', 'study', 'rest', 'plaza', '']) { const u = await p.evaluate(k => v.still(k || null, .12), k), d = Buffer.from(u.split(',')[1], 'base64'); kb += d.length / 1024; fs.writeFileSync(path.join(L, (k || 'all') + '.webp'), d); } } finally { await b.close(); fs.rmSync(T); } console.log('집 그림 8장', kb.toFixed(0) + 'KB');

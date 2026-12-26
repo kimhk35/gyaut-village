@@ -1,0 +1,34 @@
+// 마을 놀이: 문제를 푸는 대신 3D 마을을 걸어 다니며 일을 겪는다. STORY[수준][차시]
+// 놀이 자체는 village3d/games.js, 여기는 전체 화면 띄우기와 끝난 뒤의 공책을 맡는다
+const STORY = { s2: { 4: {
+  name: '소풍 안내문 소동', turns: 3, game: 'notice', note: ['소풍 공책', '가지 곤란한 일이 생겼어요.', '모두 함께 즐거웠어요.'],
+  open: '소풍 안내문을 제가 썼어요. 저녁 종이 울리면 온 마을에 돌릴 거예요. 그런데 제가 틀린 문장이 섞여 있을지도 몰라요. 종이 울리기 전까지 세 집에만 다녀올 수 있어요.',
+  // [집, 문장, 아는 이, 들은 말, 바른 문장('' 이면 고칠 것 없음), 겪는 일 {그대로, 뺀 것, 확인 중}, 곤란한 까닭(장면)]
+  lines: [
+    ['learn', '소풍날은 5월 14일입니다.', '배움터의 달력', '달력에는 5월 15일에 “소풍”이라고 적혀 있어. 공원 예약도 15일이야.', '소풍날은 5월 15일입니다.', { raw: '14일에 나온 친구들이 닫힌 공원 문 앞에서 돌아갔어요. 두 명은 15일에 다시 오지 못했어요.', cut: '날짜가 없어서 모두 언제인지 물었어요. 두 명은 끝내 듣지 못했어요.', mark: '“확인 중” 표시를 보고 이웃이 달력을 찾아봐 주었어요. 모두 제날에 왔어요.' }, 'late'],
+    ['secret', '공원에는 큰 나무가 많습니다.', '비밀 서랍의 공원 사진', '사진을 봐. 큰 나무가 줄지어 서 있지? 이 문장은 맞아.', '', { raw: '나무 그늘이 시원했어요.', cut: '나무 이야기가 없었지만 아무도 곤란하지 않았어요.', mark: '맞는 말이었어요. 아무도 곤란하지 않았어요.' }, ''],
+    ['rest', '땅콩이 든 간식도 가져와도 됩니다.', '마음 쉼터의 보건 선생님', '땅콩을 먹으면 숨쉬기 힘들어지는 친구가 있어. 땅콩 간식은 안 돼.', '땅콩이 든 간식은 가져올 수 없습니다.', { raw: '땅콩 과자가 가득했어요. 알레르기가 있는 친구는 멀찍이 앉아 아무것도 먹지 못했어요.', cut: '간식 이야기가 없어서 누군가 땅콩 과자를 가져왔어요. 알레르기가 있는 친구는 멀찍이 앉아야 했어요.', mark: '“확인 중” 표시를 보고 보건 선생님이 바로 알려 주었어요. 땅콩 간식은 아무도 가져오지 않았어요.' }, 'sad'],
+    ['plaza', '공원 연못은 1998년에 생겼습니다.', '마을 정자의 할머니', '내가 그 연못 파는 걸 봤지. 1996년이었어.', '공원 연못은 1996년에 생겼습니다.', { raw: '연못이 생긴 해가 틀렸지만, 소풍에는 지장이 없었어요.', cut: '연못 이야기가 없었지만 아무도 곤란하지 않았어요.', mark: '연못이 생긴 해를 궁금해하는 친구가 있었어요. 소풍에는 지장이 없었어요.' }, ''],
+    ['post', '학교 뒷문에서 모입니다.', '갸웃 우체국의 우체부', '뒷문 길은 공사하느라 막혔어. 모두 앞문에서 모인다던데.', '학교 앞문에서 모입니다.', { raw: '두 명이 막힌 뒷문에서 한참 기다렸어요. 저 멀리 떨어져 서 있어요.', cut: '모이는 곳이 없어서 두 명이 다른 문에서 기다렸어요. 저 멀리 떨어져 서 있어요.', mark: '“확인 중” 표시를 보고 이웃이 공사 소식을 알려 주었어요. 모두 앞문에서 만났어요.' }, 'split'],
+    ['study', '공원까지 30분쯤 걸립니다.', '공부방의 언니', '어제 걸어 보니 25분쯤이던걸.', '공원까지 25분쯤 걸립니다.', { raw: '생각보다 5분 일찍 닿았어요. 아무도 곤란하지 않았어요.', cut: '얼마나 걸리는지 몰랐지만 함께 걸어서 괜찮았어요.', mark: '생각보다 5분 일찍 닿았어요. 아무도 곤란하지 않았어요.' }, ''],
+    ['art', '즐거운 노래를 부르며 갑니다.', '그림방의 친구', '그건 맞고 틀리고가 아니라 우리가 정하는 일이야. 나는 좋아!', '', { raw: '노래를 부르며 걸었어요.', cut: '노래 이야기가 없었지만 누군가 먼저 부르기 시작했어요.', mark: '확인할 것이 없는 문장이었어요. 그냥 노래를 불렀어요.' }, ''],
+  ],
+  rule: '다음에도 시간이 모자랄 수 있어요. 무엇부터 확인해야 하는지, 까닭과 함께 모아에게 한두 문장으로 알려 주세요.',
+  eg: '날짜와 장소, 간식처럼 틀리면 누군가 못 오거나 다치는 것부터 확인해. 연못이 생긴 해는 틀려도 소풍은 갈 수 있으니 나중에 봐도 돼.',
+  flow: ['모아의 안내문을 읽고 어떤 문장이 걱정되는지 이야기합니다.', '해가 지기 전에 세 집에만 다녀올 수 있습니다. 이웃을 찾아가 듣고, 문장을 그대로 두거나 고치거나 뺍니다.', '확인하지 못한 문장을 어떻게 할지 정해 안내문을 보내고, 소풍날에 생긴 일을 봅니다.', '시간을 되돌려 다른 집을 골라 보고 결과를 견줍니다.', '무엇부터 확인할지 규칙을 공책에 씁니다.'],
+} } };
+const TELL = ({ mem, save, rec, village, LV, UNITS, setOn, gather, speak, tone }) => {
+  return function story(k, n) {
+    const Y = STORY[k][n], d = (UNITS[n] || PLUS[n]).lv[k], R = rec(k, n), v = village(); if (!v) return false; R.tries = R.tries || [];
+    const reads = () => (k === 'seed' ? mem.read0 !== false : !!mem.read3); const did = () => {}, over = () => { R.tale = 1; save(); };
+    const M = h('main', { class: 'world map play3' }, v.el, h('h1', { class: 'hid' }, `${LV[k][1]} ${n}차시. ${d.t}`)); setOn({}); v.set({ mode: 'story', day: .25, at: 'post', tags: [] }); document.getElementById('app').replaceChildren(M); document.title = Y.name + ' · 갸웃마을 수업'; scrollTo(0, 0);
+    const A = AIMS[k][n], aim = go => { M.querySelector('.g3aim')?.remove(); const shut = () => { M.querySelector('.g3aim')?.remove(); go?.(); }, b = h('button', { class: 'main', onclick: shut }, go ? '시작하기' : tone('계속하기')); M.append(h('section', { class: 'g3aim', role: 'dialog', 'aria-label': '할 일' }, h('div', {}, h('img', { src: IMG['moa-happy'], alt: '' }), h('h2', {}, Y.name), h('h3', {}, '할 일'), h('p', { class: 'do' }, A[0]), h('h3', {}, '이렇게 되면 성공'), h('p', {}, A[1]), h('div', { class: 'row' }, b, k === 'seed' || k === 's1' ? h('button', { onclick: () => speak(A[0] + ' ' + A[1]) }, '읽어 주기') : '')))); b.focus({ preventScroll: true }); if (reads()) speak(A[0] + ' ' + A[1]); };
+    const start = () => { v.set({ mode: 'story', day: .25, at: 'post', tags: [] }); M.querySelector('.g3note')?.remove(); const cb = { IMG, aim: A[0], showAim: () => aim(), lines: Y.lines, data: Y.data, lab: UNITS[n]?.lv[k].lab, core: Core, easy: k === 'seed', pics: [], round: 0, again: () => { cb.round++; play(); }, mute: () => !!mem.mute, setMute: x => { mem.mute = x; save(); }, leave: () => { location.hash = '#' + k; }, ...(k === 's1' || k === 'seed' ? { voice: t => { if (reads() && t) speak(t.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D|➜/gu, ' ')); }, reading: reads, setRead: x => { mem[k === 'seed' ? 'read0' : 'read3'] = x; save(); if (!x) speak(''); } } : {}), did, log: (t, b) => { R.tries.push([t, b]); R.tries = R.tries.slice(-6); save(); }, finish }, play = () => v.play(Y.game, cb); play(); };
+    const finish = pics => { over(); M.querySelector('.g3note')?.remove(); M.append(h('section', { class: 'g3note' }, h('h2', {}, Y.note[0]), h('p', { class: 'got' }, h('b', {}, '이 놀이에서 알게 된 것'), A[2]), h('div', { class: 'g3pics' + (Y.game === 'rabbits' ? '' : ' g3wide') }, pics.map(([src, t]) => h('figure', {}, h('img', { src, alt: t }), h('figcaption', {}, t)))),
+      h('ol', { class: 'tries' }, R.tries.filter(x => typeof x[0] === 'string').map(([a, b], i) => h('li', {}, h('b', {}, `${i + 1}번째`), ` ${a} ${b ? b + Y.note[1] : Y.note[2]}`))), ...(k === 'seed' ? [h('h3', {}, '어른과 이야기해요'), h('ul', { class: 'talk' }, d.back.talk.map(t => h('li', {}, t))), h('button', { class: 'small', onclick: () => speak(d.back.talk.join(' ')) }, '읽어 주기'), h('h3', {}, `몸으로 놀아요: ${d.play[0]}`), h('p', {}, d.play[1]), h('button', { class: 'small', onclick: () => speak(d.play[1]) }, '읽어 주기')] : [h('p', {}, Y.rule), h('textarea', { rows: 3, maxlength: 1200, 'aria-label': Y.rule, oninput: e => { R.rule = e.target.value; save(); } }, R.rule || ''), h('p', { class: 'quiet' }, tone('이 기기에만 남아요. 이름이나 연락처는 적지 마세요.')),
+      h('details', {}, h('summary', {}, '다른 글과 견주기'), h('p', {}, tone('이렇게 쓸 수도 있어요. ') + Y.eg)), h('details', {}, h('summary', {}, '친구와 이야기하기'), h('ul', { class: 'talk' }, d.back.talk.map(t => h('li', {}, t))), gather(d, R))]),
+      h('div', { class: 'row' }, h('button', { onclick: start }, '다시 하기'), h('a', { class: 'btn plain', href: `#sources/${n}` }, '이 수업의 출처')),
+      h('div', { class: 'stay' }, UNITS[n] ? h('p', { class: 'nextp' }, k === 'seed' ? '이번에는 모아와 직접 해 봐요.' : tone('놀이에서 본 일이 왜 생겼을까요? 실험으로 알아볼 차례예요.')) : '', h('div', { class: 'row' }, UNITS[n] ? h('a', { class: 'btn main', href: `#${k}/${n}/1` }, k === 'seed' ? '이어서: 모아와 더 해 보기' : '이어서: 실험하러 가기') : '', h('button', { class: UNITS[n] ? 'home1' : 'main home1', onclick: () => { location.hash = '#' + k; } }, '마을로 돌아가기'), h('a', { class: 'btn plain', href: `#${k}/num/${n}` }, '선생님께 보여 줄 숫자'))))); };
+    document.fonts.load('40px Jua', '토끼 고양이 마당').catch(() => {}).then(() => { if (M.isConnected) aim(start); }); return true;
+  };
+};

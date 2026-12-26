@@ -1,0 +1,75 @@
+@seed
+1 room moaoff|room clock|room bowl say:냠냠|park pot sun|street house say:?
+2 desk moa banana|desk hat conehat|desk moa say:공|park butterfly moa|room shoe:red shoe:blue
+3 room bed moa|park elephant ant|rain kid|desk openbook rabbit|desk bowl say:그다음?
+4 desk moa apple apple|rain umbrella:blue moa|room catw|room moa magnifier frame|room window
+5 park kidcry bandaid|desk dino book|room tray say:?|park flower book|room kid say:?
+6 room moa hotcup|room block:yellow block:red block:blue|desk house pencil|room kid say:있잖아 kidb|room adult cookie
+7 room photo kidb|room moa castle kid|park camera kidb|desk frame pencil|room castle kidb
+8 street adult:gray kid|street door lock|street adult:gray say:어디_살아?|street stop kid|street adult adult:green adult:blue
+9 room shirt kid|room moa kid|street car scissors|desk puzzle kid|park kid star
+10 room kidcry adult|room kidcry kidb|park kidcry say:속상해|room block:red kidcry block:blue|plain heart:blue heart:yellow heart:red
+11 stage kid note kidb|park kidb slide|park slide ball kid|park ball kid kidb|park kid kidb kid:green
+12 room vacuum castle|room moa hand|room moa list|room robot stop|room moa say:약속
+13 room moa frame|room say:다_알아 moa|class trash frame|room moa magnifier|room kid robot
+14 plain apple say:동물! moa|park rabbit carrot|plain dog fish shoe|desk ball block box|room kid ball car
+@s1
+1 street door cat|room tablet say:만화|room speaker camera clock|room vacuum chair|room house say:?
+2 desk moa cup mug|park dog dog:gray moa|sky bird moa|desk carrot moa|room chair stool
+3 sea fish moa|room moa say:술술|street school kid|desk moa say:그리고…|snow kid say:눈
+4 snow penguin|desk paper pencil|desk ruler book|desk paper magnifier|class kid kidb say:?
+5 rain moa say:가요!|night stack star|park snail leaf|room kid book magnifier|room shelf clock
+6 desk shrimp moa|class moa say:조용히|desk cake ball|room kid list moa|room kidb pencil
+7 desk moa notebook|desk whale tag:나?|room frame pencil|desk news photo|room castle kid
+8 desk moa say:이름?|desk moa house lock|desk phone adult:gray|desk tablet hand|plain shield key
+9 class kid moa say:3×3|desk notebook moa|desk pencil star|desk puzzle say:힌트|park kid say:힌트 kidb
+10 room moa heart|class kidcry:orange kidb:blue|street kid tteok kidb|park kid cloud kidb|room mail:pink heart
+11 room tablet kid|room kidw tablet|desk dots speaker|desk gear kidw|class kidw scissors
+12 class robot say:안녕|desk robot trash|class robot note kid|desk robot wrench|class robot list
+13 room moa cake say:100개!|plain moa say:해도_돼요?|desk papers sun coin|room list moa magnifier|class kid moa trash
+14 plain link spider say:여섯?|night bat moon say:새?|plain apple banana|plain link moa wrench|desk pencase pencil ruler
+@s2
+1 park sprout clock camera|desk gear laptop|desk tag:7 bird|desk photos gear|plain say:쉽다 say:어렵다
+2 class mic kid|desk photos magnifier|night bike moon|desk puzzle photos|street tree school camera
+3 class moa say:회장은…|desk calendar moa|street shop say:쉬는_날?|desk paper magnifier book|room moa say:몰라요
+4 park mushroom tent|desk list magnifier|desk pill door|desk papers stamp|class list kid
+5 street building book|desk laptop calendar|street bus shop|desk paper link|plain clock say:지금은?
+6 class papers timer|desk paper kidb|desk book:yellow pencil|desk pencil loop|park kid plane kidb
+7 desk photo moa|desk frame laptop|stage note camera|desk photo hand|desk pencil tablet
+8 park kidb ball paper|class glasses paper|plain id magnifier|class camera kid kidb|class photo magnifier
+9 desk moa paper|desk notebook:teal pencil|desk megaphone paper|plain stairs|park kid bike
+10 room frame moa say:최고!|room moa kidcry|park kidcry:purple adult:teal|room heart:blue say:서운해|room kid frame kidb
+11 room catw tablet cat|room shelf phone|room tablet compass|plain funnel tv|room tv say:?
+12 class robot robot:blue robot:green|desk ruler robot|desk scale paper|desk list robot:blue|desk pencase list
+13 desk stack moa say:6권?|street paper robot|desk mail photo|desk list hand moa|class kid list robot
+14 plain bird link tag:알|sea whale fish say:?|park flower flower:yellow flower:blue|plain link magnifier wrench|class kid ball kidb
+@b
+1 desk mail mail:pink trash|desk trash magnifier|plain funnel mail|desk mail gauge|room phone tv
+2 room phone hand|plain star bars|park ball list|plain bars magnifier|street bus clock
+3 desk say:A laptop say:B|plain box gear|desk book say:?|plain dice say:다음은…|plain say:거짓? say:오류?
+4 room tap phone|desk link magnifier|desk laptop glasses|desk phone stop|desk news magnifier
+5 desk bars kid kidb|desk can say:찬성?|desk pie glasses|desk list dice|plain burger say:95%
+6 sea moa say:1위|desk pencil laptop|plain bulb laptop|desk notebook pencil bulb|rain umbrella:yellow bulb
+7 desk phone mic|desk camera say:괜찮아?|plain hand say:네…|desk photo stop|class camera kid
+8 rain phone mic|desk box lock|street box megaphone|desk phone list|plain phone key
+9 desk flask paper|desk bars pencil|plain list magnifier|desk puzzle laptop|class kid puzzle kidb
+10 desk laptop say:완벽!|plain scale say:맞지?|room phone kidcry|room notebook heart|class kid say:나는… kidb
+11 class note tablet|plain medal loop|plain loop bars|plain funnel news|room phone compass
+12 desk tray laptop|plain medal medal:gray|desk list timer|class laptop scale|class robot say:모름
+13 desk shirt laptop say:18벌?|plain robot gear cart|desk list lock robot|desk laptop stop shield|class robot mail kidcry
+14 class piano link say:종류?|rain link umbrella|plain hand house link|class puzzle link kid|desk notebook say:다_했다?
+@f
+1 desk phone mic bars|desk timer phone|desk book gauge|desk phone target|plain phone magnifier
+2 street robot kidw|desk photos tag:?|class paper medal|desk tag:A photo tag:B|plain say:친절 say:불친절
+3 desk laptop say:며칠?|plain loop say:같다|plain dice bulb|desk book link laptop|room clock timer
+4 rain say:30% umbrella|plain line say:70%|plain gauge magnifier|plain gauge list|sky cloud say:?%
+5 street shelf medal|class bars laptop|plain icecream sun|plain coin scale|desk bowl paper
+6 desk tray carrot|desk laptop pie|class megaphone say:뭐라고?|plain shield megaphone|class kid scale kidb
+7 desk papers laptop|desk book link|desk ruler paper magnifier|desk frame notebook|stage frame photo
+8 desk tray bars|plain id say:?|plain bars shield|desk bars lock|plain say:71.4 say:71.9
+9 desk papers stamp glasses|plain hand timer|desk mail coin trash|desk list stop|room vacuum magnifier
+10 desk timer phone cart|desk phone door|desk phone hand|desk phone wrench|night phone moon
+11 plain scale building|plain scale laptop|desk id school|plain scale list|class kid tray kidb
+12 class list laptop|plain scale hand|desk paper calendar|plain stop wrench|class robot stop
+13 desk robot say:완료! calendar|plain key lock robot|desk coin megaphone stamp|desk stop list wrench|desk stamp clock laptop
+14 street compass say:없음?|class adult link kidw|plain link magnifier gear|desk link list say:모름|street kidw stairs link
