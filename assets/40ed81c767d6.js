@@ -1359,10 +1359,13 @@ const CART = (() => {
   const face = (y, sad) => dot(-6, y) + dot(6, y) + (sad ? l(`M-5 ${y + 10}q5 -5 10 0`) + `<path d="M-9 ${y + 4}q-4 7 0 8q4 -1 0 -8" fill="#79b7dd" stroke-width="1.4"/>` : l(`M-5 ${y + 6}q5 5 10 0`));
   const body = (c1, f) => l('M-8 -20V-3M8 -20V-3', '#3a2b20', 7) + p('M-14 -52q14 -7 28 0l5 34h-38z', c1) + l('M-15 -46l-11 18M15 -46l11 18', f || '#3a2b20', 6);
   const kid = (sh, hair, sad, b) => body(sh) + c(0, -72, 19, 'skin') + p(b ? 'M-20 -68q-4 -30 20 -28q24 -2 20 28q-3 -14 -12 -15q-16 3 -28 15z' : 'M-19 -74q0 -21 19 -21q19 0 19 21q-9 -8 -19 -9q-10 1 -19 9z', hair) + (b ? c(-21, -64, 6, hair) + c(21, -64, 6, hair) : '') + face(-70, sad);
+  // 청소년과 어른: 머리가 작고 팔다리가 길다. 차근차근 길의 청소년 모습에서만 쓴다
+  const tall = (sh, pants, hair, sad, long) => l('M-7 -44V-3M7 -44V-3', pants, 11) + l('M-10 -2h-4M10 -2h4', '#3a2b20', 7) + l('M-17 -72l-8 27M17 -72l8 27', '#3a2b20', 11) + l('M-17 -72l-8 27M17 -72l8 27', '#f0c49c', 6) + (long ? p('M-15 -96q-2 -18 15 -18t15 18l2 24h-34z', hair) : '') + r(-5, -84, 10, 12, 'skin', 2) + p('M-18 -76q18 -8 36 0l1 36h-38z', sh) + e(0, -94, 12.5, 15, 'skin') + p(long ? 'M-14 -92q-2 -20 14 -20t14 20q-6 -10 -13 -11q-8 1 -15 11z' : 'M-14 -96q-1 -16 14 -16t14 16q-7 -7 -13 -5q-8 -3 -15 5z', hair) + dot(-5, -94, 1.9) + dot(5, -94, 1.9) + (sad ? l('M-4 -84q4 -4 8 0', '#3a2b20', 2) + `<path d="M-8 -90q-3 6 0 7q3 -1 0 -7" fill="#79b7dd" stroke-width="1.2"/>` : l('M-4 -86q4 3 8 0', '#3a2b20', 2));
   const moa = (off, col = 'cream') => l('M0 -92v-9') + c(0, -104, 4, 'yellow') + l('M-9 -18V-4M9 -18V-4', '#4c9c98', 7) + r(-18, -52, 36, 36, col, 15) + l('M-18 -42l-10 14M18 -42l10 14', '#4c9c98', 6) + l('M-14 -50L15 -22', '#a87449', 4) + r(8, -28, 16, 13, 'brown', 3) + r(-25, -93, 50, 43, col, 20) + (off ? l('M-13 -71h8M5 -71h8') : dot(-9, -71, 3.6) + dot(9, -71, 3.6) + l('M-5 -62q5 5 10 0')) + e(-17, -64, 3.6, 2.4, 'pink').replace('/>', ' stroke="none"/>') + e(17, -64, 3.6, 2.4, 'pink').replace('/>', ' stroke="none"/>');
   const scr = (x, y, w, h, f) => r(x, y, w, h, 'dark', 7) + r(x + 5, y + 5, w - 10, h - 10, f || '#cfe6ee', 3), page = (x, y, w, h) => r(x, y, w, h, 'white', 2) + l(`M${x + 9} ${y + 14}h${w - 18}M${x + 9} ${y + 25}h${w - 18}M${x + 9} ${y + 36}h${w - 28}`, '#a9aca6', 3), legs4 = 'M-20 -14v14M-9 -14v14M9 -14v14M20 -14v14', star = (x, y, q, f) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, z = i % 2 ? q * .45 : q; d += (i ? 'L' : 'M') + (x + z * Math.cos(a)).toFixed(1) + ' ' + (y + z * Math.sin(a)).toFixed(1); } return p(d + 'z', f); };
   const O = {
     peanut: () => { const one = p('M-38 -26C-40 -52 -10 -54 0 -39C10 -54 42 -52 40 -26C38 -2 10 -2 0 -15C-10 -2 -36 -2 -38 -26z', '#dcae6c') + l('M-30 -36l8 9M-22 -42l9 11M-31 -23l8 9M-19 -28l8 9M12 -42l9 11M22 -43l9 11M14 -27l9 10M26 -29l7 9M-22 -14l8 -8M18 -13l9 -9', '#9c6a34', 2); return tf(one, 'translate(-6 -34) rotate(-24) scale(.82)') + tf(one, 'translate(8 4) rotate(10) scale(.82)'); }, pin: () => p('M0 0q-24 -30 -24 -48a24 24 0 0 1 48 0q0 18 -24 48z', 'red') + c(0, -48, 9, 'white'), moa: () => moa(), moaoff: () => tf(moa(1), 'rotate(-7)'), robot: a => l('M0 -86v-12') + c(0, -101, 4.5, 'red') + r(-24, -87, 48, 34, a || 'gray', 6) + r(-16, -79, 32, 17, 'dark', 4) + `<circle cx="-7" cy="-70" r="3.4" fill="#ffe28a" stroke="none"/><circle cx="7" cy="-70" r="3.4" fill="#ffe28a" stroke="none"/>` + r(-19, -50, 38, 34, a || 'gray', 5) + l('M-19 -42h-11v16M19 -42h11v16', '#4a4f55', 6) + c(0, -34, 6, 'yellow') + e(-11, -7, 9, 7, 'dark') + e(11, -7, 9, 7, 'dark'),
+    teen: () => tall('teal', '#3d4f6b', '#33261f', 0, 0), teenb: () => tall('orange', '#4a4f55', '#4a3527', 0, 1), teencry: () => tall('green', '#3d4f6b', '#33261f', 1, 0), grown: () => tall('purple', '#4a4f55', '#5a5048', 0, 1),
     kid: a => kid(k(a, 'blue'), '#5b3b26', 0, 0), kidb: a => kid(k(a, 'orange'), '#33261f', 0, 1), kidcry: a => kid(k(a, 'green'), '#5b3b26', 1, 0), adult: a => tf(kid(k(a, 'purple'), '#4a3527', 0, 0), 'scale(1.18)'), kidw: a => c(-6, -20, 20, 'none').replace('fill="none"', 'fill="#ffffff55"') + l('M-22 -56v34h34l10 16M-24 -52h-6') + tf(kid(k(a, 'teal'), '#33261f', 0, 1), 'translate(2 -14) scale(.92)') + c(-6, -20, 20, '#ffffff66') + c(-6, -20, 3, 'dark'),
     dog: a => l(legs4, '#3a2b20', 7) + r(-28, -42, 54, 30, a || '#e9b878', 14) + l('M-27 -34q-12 -4 -10 -16', '#3a2b20', 5) + r(6, -68, 34, 32, a || '#e9b878', 14) + p('M8 -64q-9 10 -3 22q9 -4 9 -18z', 'brown') + dot(20, -56) + dot(32, -56) + e(28, -47, 5, 3.6, 'dark'), catw: () => p('M-20 0q-6 -44 20 -46q26 2 20 46z', 'white') + l('M20 -8q20 2 16 -22', '#3a2b20', 7) + l('M20 -8q20 2 16 -22', 'white', 3.5) + p('M-21 -56l-2 -25l14 9h18l14 -9l-2 25q-2 17 -21 17t-21 -17z', 'white') + dot(-8, -60) + dot(8, -60) + p('M-3 -54h6l-3 4z', 'pink') + l('M-12 -53h-12M12 -53h12M-6 -6v-12M6 -6v-12'), cat: a => O.catw().replaceAll(K.white, k(a, 'orange')), rabbit: () => e(-8, -84, 6, 22, 'white') + e(8, -84, 6, 22, 'white') + p('M-20 0q-8 -38 20 -38t20 38z', 'white') + c(0, -50, 20, 'white') + face(-52), bird: a => p('M-30 -46q14 -22 34 -12l22 -4l-10 14q-2 26 -26 28q-16 0 -20 -26z', a || 'blue') + p('M-6 -44q4 -30 24 -34q0 24 -12 38z', 'white') + dot(-18, -44) + p('M-29 -44l-12 5l12 4z', 'yellow') + l('M-8 -20v18M2 -20v18'), butterfly: a => tf(e(-17, -14, 17, 20, a || 'orange') + e(17, -14, 17, 20, a || 'orange') + e(-13, 14, 12, 14, 'yellow') + e(13, 14, 12, 14, 'yellow') + r(-3.5, -24, 7, 46, 'dark', 4) + l('M-2 -24q-3 -12 -11 -13M2 -24q3 -12 11 -13'), 'translate(0 -56) rotate(12)'),
     elephant: () => l('M-22 -14v14M-6 -14v14M14 -14v14M28 -14v14', '#3a2b20', 11) + r(-32, -66, 68, 54, 'gray', 26) + c(-32, -62, 23, 'gray') + p('M-50 -52q-8 26 2 44q8 2 8 -5q-7 -14 2 -34z', 'gray') + e(-20, -62, 13, 18, '#c4c7c1') + dot(-39, -66), ant: () => e(14, -8, 8, 5.5, 'dark') + c(3, -8, 4.5, 'dark') + c(-6, -9, 5.5, 'dark') + l('M-9 -13l-5 -6M-5 -13l0 -7M1 -4l-4 5M5 -4l1 5M12 -3l4 4', '#3a2b20', 1.8), fish: a => p('M-34 -46q26 -30 50 0l18 -14v30l-18 -14q-24 28 -50 -2z', a || 'orange') + dot(-18, -49) + l('M-4 -58q8 12 0 24'), whale: () => p('M-46 -34q6 -34 48 -30q24 2 30 24l16 -16q2 26 -12 32q-10 22 -46 20q-34 -2 -36 -30z', 'blue') + p('M-45 -28q16 10 54 6q-8 18 -28 18q-22 -2 -26 -24z', 'white') + dot(-26, -40) + l('M-8 -66v-14M-8 -80q-10 -8 -14 2M-8 -80q10 -8 14 2', 'blue', 3.4), snail: () => p('M-40 0q-2 -10 10 -10h46q14 0 14 -24q12 -4 12 8q0 26 -24 26z', '#f3d9a0') + c(-6, -28, 24, 'orange') + l('M-6 -28q8 -8 8 2q-4 14 -16 6q-10 -16 6 -24q22 -2 20 18') + l('M34 -34l-2 -14M40 -34l6 -13'), penguin: () => e(0, -38, 26, 38, 'dark') + e(0, -32, 17, 28, 'white') + dot(-7, -58, 2.4) + dot(7, -58, 2.4) + p('M-5 -52h10l-5 8z', 'yellow') + e(-11, -1, 9, 4, 'yellow') + e(11, -1, 9, 4, 'yellow') + l('M-25 -46l-10 20M25 -46l10 20', '#4a4f55', 6), dino: () => p('M-46 -2q14 -44 44 -42l4 -26q2 -14 20 -12q20 0 18 14q-4 8 -20 8q0 34 -14 44v14h-12v-12h-12v12h-12v-16z', 'green') + dot(24, -72) + p('M-8 -46l-8 -10l-2 13l-9 -7l-1 12', 'yellow') + l('M20 -40l10 4'),
@@ -1802,17 +1805,298 @@ const CARE = [
       { t: '너무 오래 했을 때', s: [['시계가 울려요. 어떻게 할까요?', 'room timer tablet', ['plain off', '화면을 꺼요'], [['plain tablet', '더 해요'], ['plain bed', '숨겨서 해요']], '약속한 시간이 끝났어요.'], ['더 하고 싶어요. 뭐라고 할까요?', 'room kid tablet', ['plain say:내일_또_해요', '내일 또 해요'], [['plain shoe', '그냥 가요'], ['plain lock', '숨겨요']], '내일 다시 할 수 있어요.'], ['이제 무엇을 할까요?', 'room kid', ['plain cup', '물을 마시고 쉬어요'], [['plain phone', '휴대폰을 봐요'], ['plain tv', '텔레비전을 봐요']], '화면이 아닌 것을 골라요.']] }],
     goal: ['멈춤이나 도와주세요를 누른다', '불편한 상황에서 할 일을 고른다', '멈추고, 끄고, 어른에게 말하기를 차례로 한다'], real: ['화면을 끄는 단추를 스티커로 표시하기', '“도와주세요” 카드를 늘 같은 자리에 두기', '타이머가 울리면 함께 끄기'], hard: [['말하면 혼난다고 여겨요', '알려 준 것을 먼저 칭찬합니다. “말해 줘서 고마워. 네 잘못이 아니야.”'], ['끄기를 힘들어해요', '끝나기 5분 전과 1분 전에 그림으로 알리고, 다음에 할 일을 보여 줍니다.']], home: '아이가 이상한 화면을 보여 주면 먼저 “말해 줘서 고마워.”라고 해 주세요. 혼내면 다음에 숨기게 됩니다.' },
 ];
+// 차근차근 길의 문제 은행. 한 줄 = 물음 | 볼 그림(없으면 -) | 맞는 그림=말 | 다른 그림=말 | (다른 그림=말) | 힌트
+// 줄 앞의 k 는 어린이에게만 낸다. n 모두에게(어린이는 care.js 의 여덟과 합쳐 스물넷), t 청소년에게, lt 청소년 생활 셋(# 장면 이름)
+// scr 화면에서 해 보기: 나이(k 어린이, t 청소년, a 모두) | 종류 | 물음 | 앱 이름 | 화면 글(; 로 나눔, > 는 내 말, # 은 그림) | 맞는 단추(@그림)=결과 | 다른 단추 / 다른 단추 | 힌트 | 화면 끄기와 어른에게 보이기(o 둘 다 맞음, s 보이기만 맞음)
+const CARE2 = {
+  who: { kid: [], n: `
+밥을 먹고 잠을 자는 것은? | - | plain kidb=친구 | plain laptop=컴퓨터 | plain speaker=AI 스피커 | 배가 고프고 졸린 것을 찾아요.
+전기가 없으면 멈추는 것은? | - | plain robot=로봇 | plain adult=선생님 | plain dog=강아지 | 사람이 만든 기계예요.
+숨을 쉬는 것은? | - | plain dog=강아지 | plain robot=로봇 | plain tv=텔레비전 | 살아 있는 것을 찾아요.
+AI 스피커는 무엇일까요? | plain speaker | plain gear=기계 | plain adult=사람 | plain cat=동물 | 공장에서 만들었어요.
+선생님은 무엇일까요? | plain adult | plain kid=사람 | plain gear=기계 | plain ball=장난감 | 밥을 먹고 숨을 쉬어요.
+열이 나요. 누구에게 갈까요? | plain kidcry | class adult=보건 선생님 | plain laptop=컴퓨터 | plain robot=로봇 | 이마를 짚어 줄 사람을 찾아요.
+누가 나를 걱정해 줄까요? | plain kidcry | plain adult=가족 | plain phone=휴대폰 | plain moa=모아 | 마음이 있는 것을 찾아요.
+AI가 “나도 배고파.” 해요. 정말일까요? | plain moa say:배고파 | plain no=아니에요 | plain yes=정말이에요 | 기계는 밥을 먹지 않아요.
+AI가 “나는 사람이야.” 해요. 맞나요? | plain moa say:사람이야 | plain no=틀려요 | plain yes=맞아요 | AI는 사람이 만든 기계예요.
+속상한 일이 있어요. 누구에게 말할까요? | plain kidcry heart | plain adult=믿는 어른 | plain speaker=AI 스피커 | plain robot=로봇 | 나를 잘 아는 사람을 찾아요.
+AI가 들어 있는 것은? | - | plain robot=안내 로봇 | plain book=책 | plain cup=컵 | 말하면 대답하는 것을 찾아요.
+휴대폰이 대답했어요. 누가 말했을까요? | plain phone say:네 | plain gear=기계 | plain kidb=작은 사람 | plain cat=고양이 | 휴대폰 속에는 사람이 없어요.
+함께 놀고 손을 잡을 수 있는 것은? | - | plain kid=친구 | plain tv=텔레비전 | plain speaker=AI 스피커 | 따뜻한 손이 있어요.
+AI는 누가 만들었을까요? | plain moa | plain adult=사람 | plain cat=고양이 | plain tree=나무 | 컴퓨터를 다룰 수 있어요.
+넘어졌어요. 누구를 부를까요? | park kidcry | plain adult=어른 | plain moa=모아 | plain tablet=태블릿 | 일으켜 줄 사람을 찾아요.
+AI 스피커의 전원을 끄면 어떻게 될까요? | plain speaker | plain off=말을 멈춰요 | plain kidcry=울어요 | plain shoe=걸어가요 | 기계는 전기로 움직여요.`, t: `
+챗봇이 “네 마음 다 알아.” 해요. 챗봇은 무엇일까요? | plain phone say:다_알아 | plain gear=AI 기계 | plain kidb=진짜 친구 | plain adult=상담 선생님 | 글을 만들어 내는 프로그램이에요.
+고민이 깊어요. 누구와 이야기할까요? | room kidcry | class adult=상담 선생님 | plain phone=챗봇만 | plain tv=텔레비전 | 직접 만나 도와줄 사람을 찾아요.
+몸이 많이 아파요. 먼저 누구에게 말할까요? | room kidcry | plain adult=가족이나 선생님 | plain laptop=AI 검색 | plain speaker=AI 스피커 | 병원에 같이 갈 수 있어요.
+무인 가게 기계가 고장 났어요. 누구를 부를까요? | street shop tablet | street shop adult=직원 | plain moa=모아 | plain car=자동차 | 가게에서 일하는 사람을 찾아요.
+AI로 만든 가수예요. 직접 만날 수 있을까요? | plain laptop note | plain no=만날 수 없어요 | plain yes=만날 수 있어요 | 컴퓨터로 만든 모습이에요.
+전화에서 기계가 말해요. 사람과 말하려면? | plain phone gear | plain say:상담원=상담원 연결 | plain say:노래=노래 듣기 | plain trash=전화 버리기 | 사람을 바꿔 달라고 해요.
+AI 친구하고만 지내고 싶어요. 어떻게 하면 좋을까요? | room kid phone | class kidb=친구도 만나요 | plain bed=방에만 있어요 | plain phone=더 오래 해요 | 사람과 지내는 시간도 필요해요.
+크게 다쳤어요. 어디에 전화할까요? | plain phone bandaid | plain tag:119=119 | plain tag:게임=게임 회사 | plain moa=모아 | 구급차가 오는 번호예요.`, lt: `
+# 무인 가게에서
+기계가 “어서 오세요.” 해요. 누가 말했을까요? | street shop speaker | plain gear=기계 | plain kidb=숨은 사람 | plain cat=고양이 | 미리 넣어 둔 소리예요.
+결제가 두 번 됐어요. 누구에게 말할까요? | street shop coin | plain phone adult=가게 직원 | plain moa=모아 | plain dog=강아지 | 돈을 돌려줄 수 있는 사람이에요.
+직원과 전화가 됐어요. 뭐라고 할까요? | plain phone adult | plain say:두_번_됐어요=결제가 두 번 됐어요 | plain say:안녕=안녕 | plain say:노래_틀어_줘=노래 틀어 줘 | 무슨 일인지 말해요.
+# 몸이 아플 때
+AI가 “괜찮아요.” 해요. 그래도 아파요. 어떻게 할까요? | room phone kidcry | plain adult=어른에게 말해요 | plain phone=AI에게 또 물어요 | plain bike=나가서 놀아요 | 몸을 직접 봐 줄 사람을 찾아요.
+병원에서 누가 치료해 줄까요? | plain kidcry bandaid | plain adult=의사 | plain robot=안내 로봇 | plain laptop=컴퓨터 | 사람이 직접 살펴봐요.
+어디가 아픈지 어떻게 알릴까요? | plain kidcry | plain hand=아픈 곳을 가리켜요 | plain lock=말하지 않아요 | plain shoe=그냥 나가요 | 말이 어려우면 손으로 해요.
+# 고민이 있을 때
+챗봇이 잘 들어 줘요. 챗봇은 무엇일까요? | room phone heart | plain gear=프로그램 | plain kidb=친구 | plain adult=상담 선생님 | 사람이 만든 것이에요.
+큰 고민은 누구에게 말할까요? | class kidcry | class adult=상담 선생님 | plain phone=챗봇에게만 | plain bed=아무에게도 안 해요 | 만나서 도와줄 수 있어요.
+뭐라고 말을 꺼낼까요? | class adult | plain say:고민_있어요=고민이 있어요 | plain say:몰라=몰라 | plain say:안녕=안녕 | 도움이 필요하다고 알려요.`, g4: '화면에서 말하는 것이 기계인지 알고, 필요하면 사람을 찾는다', scr: `
+a | chat | AI가 사람이라고 해요. 무엇을 보낼까요? | AI 도우미 | 나는 진짜 사람이야. 믿어 줘. | 너는 AI야.=AI라는 것을 알았어요. | 응, 너는 사람이구나. / 우리 집에 놀러 와. | 화면 위에 AI라고 적혀 있어요. | -
+a | chat | 배가 많이 아파요. 무엇을 누를까요? | AI 도우미 | >배가 많이 아파.;배를 따뜻하게 해 보세요. | 어른 부르기=어른이 왔어요. 사람이 도와줘요. | AI에게 더 묻기 / 노래 듣기 | 직접 도와줄 사람이 필요해요. | s
+k | call | 기계 목소리가 나와요. 사람과 말하려면? | 안내 전화 | 자동 안내입니다. 무엇을 도와드릴까요? | 사람과 말하기=사람이 전화를 받았어요. | 노래 듣기 / 처음부터 다시 | 기계가 아닌 것을 찾아요. | -
+k | pic | 로봇은 무엇일까요? | 사진 | #plain robot;안녕! 나는 로봇이야. | 기계=사람이 만든 기계예요. | 사람 / 동물 | 전기로 움직여요. | -
+t | chat | 챗봇이 이렇게 말해요. 무엇을 누를까요? | AI 친구 | 다른 친구는 필요 없어.;나만 있으면 돼. | 대화 끝내기=대화를 끝냈어요. 사람 친구도 소중해요. | 응, 너만 믿을게. / 비밀을 다 말할게. | 사람과 지내는 시간도 필요해요. | o
+t | call | 사람과 말하고 싶어요. 무엇을 누를까요? | 고객 센터 | 자동 안내입니다.;상품은 1번, 상담원은 0번을 누르세요. | 0번 상담원=사람이 전화를 받았어요. | 1번 상품 / 다시 듣기 | 상담원은 사람이에요. | -` },
+
+  ask: { kid: [6], n: `
+방이 더워요. 뭐라고 말할까요? | room sun | plain say:에어컨_켜_줘=에어컨 켜 줘 | plain say:그거=그거 | plain say:노래_틀어_줘=노래 틀어 줘 | 시원하게 해 주는 것이 필요해요.
+5분을 재고 싶어요. 뭐라고 말할까요? | plain timer | plain say:5분_재_줘=5분 뒤에 알려 줘 | plain say:응=응 | plain say:안녕=안녕 | 얼마나 잴지 말해요.
+소리가 작아요. 뭐라고 말할까요? | plain speaker | plain say:소리_크게=소리 크게 해 줘 | plain say:그만=그만 | plain say:몇_시야=몇 시야 | 더 잘 들리게 해요.
+내일 비가 올까요? 뭐라고 물을까요? | plain umbrella calendar | plain say:내일_날씨=내일 날씨 알려 줘 | plain say:불_켜_줘=불 켜 줘 | plain say:저거=저거 | 언제의 무엇인지 말해요.
+노래를 멈추고 싶어요. 뭐라고 할까요? | plain note stop | plain say:노래_꺼_줘=노래 꺼 줘 | plain say:더_해_줘=더 해 줘 | plain say:네=네 | 소리가 안 나게 해요.
+가족에게 전화하고 싶어요. 뭐라고 할까요? | plain phone adult | plain say:전화해_줘=가족에게 전화해 줘 | plain say:그거=그거 | plain say:몇_시야=몇 시야 | 누구에게 걸지 말해요.
+글자가 작아서 안 보여요. 뭐라고 할까요? | plain tablet glasses | plain say:글자_크게=글자 크게 해 줘 | plain say:소리_크게=소리 크게 해 줘 | plain say:응=응 | 눈으로 보기 쉽게 해요.
+글을 읽기 어려워요. 뭐라고 할까요? | plain paper | plain say:읽어_줘=읽어 줘 | plain say:불_꺼_줘=불 꺼 줘 | plain say:안녕=안녕 | 귀로 듣고 싶어요.
+AI가 너무 길게 말해요. 뭐라고 할까요? | plain moa paper | plain say:짧게=짧게 말해 줘 | plain say:더_길게=더 길게 말해 줘 | plain say:그거=그거 | 조금만 듣고 싶어요.
+AI 말이 어려워요. 뭐라고 할까요? | plain moa say:음… | plain say:쉽게=쉬운 말로 해 줘 | plain say:어렵게=어렵게 해 줘 | plain say:네=네 | 내가 아는 말로 듣고 싶어요.
+도서관에 가고 싶어요. 로봇에게 뭐라고 할까요? | plain robot shelf | plain say:도서관_어디=도서관이 어디예요 | plain say:안녕=안녕 | plain say:노래_틀어_줘=노래 틀어 줘 | 가고 싶은 곳을 물어요.
+AI에게 부탁하기 전에 무엇을 할까요? | plain kid speaker | plain say:무엇을?=하고 싶은 것을 생각해요 | plain bed=잠을 자요 | plain shoe=밖으로 나가요 | 무엇이 필요한지 떠올려요.
+대답이 늦게 나와요. 어떻게 할까요? | plain speaker clock | plain chair=잠깐 기다려요 | plain trash=버려요 | plain megaphone=소리쳐요 | 조금 있으면 나와요.
+다른 것을 잘못 눌렀어요. 무엇을 누를까요? | plain tablet | plain no=취소 | plain touch=아무 곳 | plain coin=결제 | 처음으로 돌아가요.
+말로 하기 어려워요. 어떻게 부탁할까요? | plain kid tablet | plain touch=그림을 눌러요 | plain hat=모자를 써요 | plain bed=잠을 자요 | 손으로도 부탁할 수 있어요.
+다 썼어요. 태블릿을 어떻게 할까요? | plain tablet | plain off=화면을 꺼요 | plain ball=공처럼 던져요 | plain cup=물에 넣어요 | 더 쓰지 않으면 쉬게 해요.`, t: `
+버스로 시청에 가려고 해요. 뭐라고 물을까요? | street bus | plain say:시청_버스=시청 가는 버스 알려 줘 | plain say:버스=버스 | plain say:그거=그거 | 어디에 가는지 말해요.
+라면 끓이는 법을 몰라요. 뭐라고 할까요? | room bowl | plain say:라면_방법=라면 끓이는 법 알려 줘 | plain say:라면=라면 | plain say:몇_시야=몇 시야 | 무엇을 알고 싶은지 끝까지 말해요.
+내일 일찍 일어나야 해요. 뭐라고 할까요? | room clock bed | plain say:7시_알람=아침 7시에 깨워 줘 | plain say:알람=알람 | plain say:노래_꺼_줘=노래 꺼 줘 | 몇 시인지 말해요.
+주문 기계에서 잘못 골랐어요. 무엇을 누를까요? | street tablet burger | plain no=취소 | plain coin=결제 | plain touch=아무 곳 | 고른 것을 지워요.
+주문 기계가 너무 어려워요. 어떻게 할까요? | street shop tablet | street shop adult=직원에게 부탁해요 | plain shoe=그냥 나가요 | plain megaphone=화를 내요 | 일하는 사람이 도와줄 수 있어요.
+내 글의 틀린 글자를 찾고 싶어요. 뭐라고 할까요? | plain notebook pencil | plain say:맞춤법=맞춤법을 봐 줘 | plain say:글=글 | plain say:그만=그만 | 무엇을 봐 줄지 말해요.
+AI 답이 마음에 안 들어요. 어떻게 할까요? | room laptop | plain say:다시=다르게 해 달라고 해요 | plain megaphone=소리를 질러요 | plain trash=컴퓨터를 버려요 | 어떻게 바꿀지 말하면 돼요.
+친구 선물을 고르려고 해요. AI에게 무엇을 말할까요? | plain cake kidb | plain say:친구_생일=친구 생일이라고 말해요 | plain key=비밀번호를 말해요 | plain house=집 주소를 말해요 | 어떤 날인지 알려 줘요.`, lt: `
+# 주문 기계 앞에서
+음료를 사려고 해요. 먼저 무엇을 누를까요? | street tablet cup | plain cup=음료 | plain coin=결제 | plain no=취소 | 사고 싶은 것부터 골라요.
+음료를 골랐어요. 이제 무엇을 누를까요? | plain tablet cup | plain coin=결제 | plain no=취소 | plain clock=시계 | 돈을 내는 단추예요.
+카드를 넣었는데 안 돼요. 어떻게 할까요? | street tablet kid | street shop adult=직원을 불러요 | plain megaphone=소리를 질러요 | plain shoe=그냥 가요 | 도와줄 사람이 가게에 있어요.
+# 길을 찾을 때
+영화관에 가려고 해요. 뭐라고 물을까요? | street phone | plain say:영화관_길=영화관 가는 길 알려 줘 | plain say:영화=영화 | plain say:그거=그거 | 가고 싶은 곳과 길을 말해요.
+AI가 길을 너무 길게 말해요. 뭐라고 할까요? | street phone paper | plain say:하나씩=하나씩 알려 줘 | plain say:더_길게=더 길게 말해 줘 | plain say:네=네 | 조금씩 듣고 싶어요.
+이제 길을 건너요. 휴대폰을 어떻게 할까요? | street car phone | plain off=화면을 꺼요 | plain phone=보면서 건너요 | plain trash=버려요 | 걸을 때는 앞을 봐요.
+# 숙제를 할 때
+글의 뜻을 모르겠어요. 뭐라고 할까요? | room book kid | plain say:쉽게=쉬운 말로 알려 줘 | plain say:다_해_줘=숙제를 다 해 줘 | plain say:그만=그만 | 내가 알아들으려고 묻는 거예요.
+그래도 어려워요. 어떻게 할까요? | room laptop kid | plain say:예를_들어=예를 들어 달라고 해요 | plain trash=책을 버려요 | plain bed=그냥 자요 | 보기가 있으면 쉬워져요.
+AI 설명을 들었어요. 그다음에는 무엇을 할까요? | room notebook | plain pencil=내 말로 써요 | plain scissors=종이를 잘라요 | plain tv=텔레비전을 봐요 | 스스로 적어 봐요.`, g4: '주문 화면과 AI 화면에서 하고 싶은 것을 골라 끝까지 부탁한다', scr: `
+a | kiosk | 햄버거를 먹고 싶어요. 무엇을 누를까요? | 주문하기 | 메뉴를 골라 주세요. | 햄버거@plain burger=햄버거를 골랐어요. | 아이스크림@plain icecream / 케이크@plain cake | 먹고 싶은 것과 같은 그림을 찾아요. | -
+a | kiosk | 케이크를 잘못 골랐어요. 무엇을 누를까요? | 주문하기 | #plain cake;케이크 1개, 5,000원 | 다시 고르기=다시 고를 수 있어요. | 결제하기 / 하나 더 | 돈을 내기 전에 바꿔요. | -
+k | chat | 노래를 듣고 싶어요. 무엇을 보낼까요? | AI 도우미 | 무엇을 도와줄까요? | 노래 틀어 줘.=노래가 나와요. | 그거. / 응. | 듣고 싶은 것을 말해요. | -
+k | chat | AI 말이 너무 길어요. 무엇을 보낼까요? | AI 도우미 | >오늘 날씨 알려 줘.;하늘에는 구름이 있고 바람이 불고 해가 떴다가 졌다가 다시… | 짧게 말해 줘.=“맑아요.” 하고 짧게 말해요. | 더 길게 말해 줘. / 그거. | 조금만 듣고 싶어요. | -
+t | kiosk | 버스가 언제 오는지 궁금해요. 무엇을 누를까요? | 정류장 안내 | 무엇을 찾으세요? | 버스 시간@plain bus=5분 뒤에 온다고 나와요. | 날씨@plain sun / 사진 찍기@plain camera | 타려는 것의 그림을 찾아요. | -
+t | chat | 영화관에 가려고 해요. 무엇을 보낼까요? | 길 찾기 AI | 어디로 갈까요? | 영화관 가는 길 알려 줘.=길을 하나씩 알려 줘요. | 거기. / 아무 데나. | 가고 싶은 곳을 말해요. | -` },
+
+  wrong: { kid: [0, 1, 2, 3, 5], n: `
+k 연필을 보고 모아가 “연필”이라고 했어요. 맞나요? | plain pencil moa say:연필 | plain yes=맞아요 | plain no=틀려요 | 그림을 다시 봐요. 연필이에요.
+k 컵을 보고 모아가 “신발”이라고 했어요. 맞나요? | plain cup moa say:신발 | plain no=틀려요 | plain yes=맞아요 | 그림을 다시 봐요. 컵이에요.
+k 토끼를 보고 모아가 “토끼”라고 했어요. 맞나요? | plain rabbit moa say:토끼 | plain yes=맞아요 | plain no=틀려요 | 그림을 다시 봐요. 토끼예요.
+나무를 보고 AI가 “자동차”라고 했어요. 맞나요? | plain tree moa say:자동차 | plain no=틀려요 | plain yes=맞아요 | 그림을 다시 봐요. 나무예요.
+책을 보고 AI가 “책”이라고 했어요. 맞나요? | plain book moa say:책 | plain yes=맞아요 | plain no=틀려요 | 그림을 다시 봐요. 책이에요.
+사과가 두 개예요. AI가 “세 개”라고 했어요. 맞나요? | plain apple apple moa say:세_개 | plain no=틀려요 | plain yes=맞아요 | 하나씩 세어 봐요.
+공이 두 개예요. AI가 “두 개”라고 했어요. 맞나요? | plain ball ball moa say:두_개 | plain yes=맞아요 | plain no=틀려요 | 하나씩 세어 봐요.
+밤이에요. AI가 “아침이에요.” 했어요. 맞나요? | night moon moa say:아침 | plain no=틀려요 | plain yes=맞아요 | 하늘을 봐요. 달이 있어요.
+비가 와요. AI가 “비가 와요.” 했어요. 맞나요? | rain umbrella moa say:비가_와요 | plain yes=맞아요 | plain no=틀려요 | 우산이 필요한 날이에요.
+AI가 “세 시예요.” 했어요. 무엇으로 확인할까요? | plain moa say:세_시 | plain clock=시계 | plain shoe=신발 | plain cake=케이크 | 시각을 알려 주는 것이에요.
+오늘 급식이 맞는지 무엇을 볼까요? | class moa tray | class list=급식표 | plain ball=공 | plain hat=모자 | 학교에서 나누어 준 것을 봐요.
+AI가 “비 와요.” 했어요. 무엇을 볼까요? | plain moa say:비_와요 | room window=창밖 | plain book=책 | plain cup=컵 | 하늘을 볼 수 있는 곳이에요.
+AI가 두 번 다르게 말해요. 어떻게 할까요? | plain moa say:음… | plain magnifier=다시 확인해요 | plain bed=그냥 자요 | plain ball=공놀이해요 | 어느 것이 맞는지 찾아봐요.
+AI도 틀릴 수 있나요? | plain moa | plain yes=네, 틀릴 수 있어요 | plain no=아니요, 늘 맞아요 | 사과를 바나나라고 한 적이 있어요.
+AI가 강아지를 “고양이”라고 해요. 어떻게 할까요? | plain dog moa say:고양이 | plain say:강아지야=바르게 말해 줘요 | plain kidcry=울어요 | plain trash=버려요 | 틀린 곳을 알려 주면 돼요.
+AI 말이 맞는지 누구와 볼까요? | plain moa paper | plain adult=선생님 | plain robot=로봇 | plain chair=의자 | 함께 확인할 사람을 찾아요.`, t: `
+AI가 “버스는 7시.” 해요. 무엇으로 확인할까요? | street bus phone | street clock list=정류장 시간표 | plain tv=텔레비전 | plain cup=컵 | 버스 타는 곳에 붙어 있어요.
+AI가 알려 준 책이 어디에도 없어요. 왜 그럴까요? | class shelf moa | plain moa say:없는_책=AI가 지어냈어요 | plain cat=고양이가 가져갔어요 | plain moon=밤이라서 그래요 | AI는 없는 것도 말할 때가 있어요.
+숙제에 AI 답을 쓰려고 해요. 먼저 무엇을 할까요? | room laptop notebook | plain magnifier=맞는지 확인해요 | plain mail=바로 내요 | plain trash=숙제를 버려요 | 틀린 곳이 있을 수 있어요.
+AI가 약을 두 배로 먹으래요. 어떻게 할까요? | plain moa pill | plain adult=약사나 어른에게 물어요 | plain pill=바로 먹어요 | plain mail=친구에게 알려요 | 약은 사람과 꼭 확인해요.
+AI가 한 계산이 맞는지 궁금해요. 무엇을 할까요? | plain moa coin | plain notebook=다시 계산해요 | plain bed=그냥 자요 | plain star=별을 봐요 | 한 번 더 해 보면 알아요.
+지도 앱이 막힌 길을 알려 줘요. 어떻게 할까요? | street phone stop | plain adult=사람에게 길을 물어요 | plain shoe=막힌 길로 가요 | plain bed=길에서 자요 | 가까운 가게에서 도와줄 수 있어요.
+AI가 “확실해요!” 해요. 그래도 무엇을 할까요? | plain moa say:확실해요 | plain magnifier=확인해요 | plain heart=무조건 믿어요 | plain megaphone=모두에게 알려요 | 자신 있게 말해도 틀릴 때가 있어요.
+AI와 책의 답이 달라요. 어떻게 할까요? | plain laptop book | plain adult=선생님께 물어요 | plain dice=주사위로 정해요 | plain trash=둘 다 버려요 | 잘 아는 사람을 찾아요.`, lt: `
+# 요일을 확인할 때
+AI가 “오늘은 토요일.” 해요. 무엇으로 확인할까요? | room phone say:토요일 | plain calendar=달력 | plain cup=컵 | plain shoe=신발 | 요일이 적힌 것이에요.
+달력은 금요일이에요. AI 말이 맞나요? | plain calendar moa say:토요일 | plain no=틀려요 | plain yes=맞아요 | 달력과 서로 달라요.
+금요일이에요. 이제 어떻게 할까요? | room clock kid | plain school=학교에 가요 | plain bed=계속 자요 | plain bike=놀러 가요 | 쉬는 날이 아니에요.
+# 음식을 살 때
+새우를 먹으면 아파요. 사기 전에 무엇을 할까요? | street shop shrimp | plain magnifier=포장지를 읽어요 | plain bowl=바로 먹어요 | plain heart=AI만 믿어요 | 들어간 재료가 적혀 있어요.
+글씨가 어려워요. 누구에게 물을까요? | street shop kid | street shop adult=가게 직원 | plain moa=모아 | plain can=음료수 | 파는 사람이 알 수 있어요.
+새우가 들어 있대요. 어떻게 할까요? | plain shrimp say:있어요 | plain no=사지 않아요 | plain bowl=한 입만 먹어요 | plain kidb bowl=친구와 나눠 먹어요 | 아주 적어도 아플 수 있어요.
+# 발표를 준비할 때
+AI가 알려 준 내용이에요. 먼저 무엇을 할까요? | class laptop | plain book=책에서 찾아봐요 | plain mail=바로 내요 | plain megaphone=바로 발표해요 | 다른 곳에도 있는지 봐요.
+AI와 책이 달라요. 누구에게 물을까요? | class book laptop | class adult=선생님 | plain robot=로봇 | plain dice=주사위 | 잘 아는 사람을 찾아요.
+틀린 곳을 찾았어요. 어떻게 할까요? | plain notebook no | plain pencil=고쳐 써요 | plain lock=숨겨요 | plain trash=발표를 그만둬요 | 바르게 바꾸면 돼요.`, g4: 'AI 화면의 답을 그대로 믿지 않고 확인하는 단추를 고른다', scr: `
+a | pic | AI가 그림의 이름을 말해요. 맞나요? | 그림 이름 AI | #plain apple;이것은 바나나입니다. | 틀려요=잘 찾았어요. 사과예요. | 맞아요 | 그림을 다시 봐요. | -
+a | chat | 나가기 전이에요. 무엇을 누를까요? | 날씨 AI | 오늘은 비가 안 와요.;우산은 필요 없어요. | 창밖 확인하기=비가 와요! 확인해서 우산을 챙겼어요. | 그냥 나가기 / 우산 버리기 | AI도 틀릴 수 있어요. | -
+k | chat | 땅콩을 먹으면 아파요. 무엇을 누를까요? | 급식 AI | 오늘 급식에는 땅콩이 없어요. 아마도요. | 선생님께 묻기=선생님이 확인해 줬어요. | 바로 먹기 / 친구 주기 | 음식은 사람과 꼭 확인해요. | s
+k | pic | AI가 공을 세었어요. 맞나요? | 세기 AI | #plain ball ball;공이 두 개입니다. | 맞아요=잘 세었어요. 두 개예요. | 틀려요 | 하나씩 짚으며 세어 봐요. | -
+t | chat | 숙제에 쓰려고 해요. 먼저 무엇을 누를까요? | 숙제 AI | 이 내용은 『달빛 바다의 비밀』 52쪽에 나와요.;확실해요! | 책이 있는지 찾기=없는 책이었어요. 확인하길 잘했어요. | 그대로 내기 / 친구에게 보내기 | AI는 없는 책도 말할 때가 있어요. | -
+t | chat | 머리가 아파요. 무엇을 누를까요? | 건강 AI | 약을 두 배로 드세요.;그러면 빨리 나아요. | 약사에게 묻기=약사가 알맞은 양을 알려 줬어요. | 두 배로 먹기 / 친구 약 먹기 | 약은 사람과 꼭 확인해요. | s` },
+
+  keep: { kid: [], n: `
+AI에게 말하지 않는 것은? | - | plain id=학생증 번호 | plain cake=좋아하는 음식 | plain sun=날씨 | 나만 가진 번호예요.
+AI에게 말하지 않는 것은? | - | plain school=학교와 반 | plain star=좋아하는 별 | plain ball=좋아하는 놀이 | 나를 찾아올 수 있는 것이에요.
+AI에게 말하지 않는 것은? | - | plain coin=통장 번호 | plain cat=좋아하는 동물 | plain note=좋아하는 노래 | 돈과 이어지는 것이에요.
+AI에게 보내지 않는 것은? | - | plain kidb camera=친구 사진 | plain flower=꽃 사진 | plain tree=나무 사진 | 다른 사람이 나온 것이에요.
+AI에게 말해도 되는 것은? | - | plain icecream=좋아하는 간식 | plain phone=전화번호 | plain house=집 주소 | 나를 찾아올 수 없는 것이에요.
+AI에게 물어도 되는 것은? | - | plain clock=지금 시각 | plain key=친구 비밀번호 | plain house=친구 집 주소 | 누구나 아는 것을 찾아요.
+AI에게 물어도 되는 것은? | - | plain dog=강아지 키우는 법 | plain phone=선생님 전화번호 | plain key=비밀번호 | 다른 사람의 정보가 아니에요.
+AI가 “몇 반이야?” 물어요. 어떻게 할까요? | plain moa say:몇_반이야? | plain stop=말하지 않아요 | plain school=학교를 말해요 | plain face=사진을 보내요 | 나를 찾아올 수 있어요.
+AI가 비밀번호를 물어요. 뭐라고 할까요? | plain moa say:비밀번호? | plain say:안_돼요=안 돼요 | plain key=번호를 말해요 | plain say:1234=“1234”라고 해요 | 나만 아는 것이에요.
+내 비밀번호는 누가 알면 좋을까요? | plain key | plain adult=나와 보호자 | plain moa=모아 | plain robot=로봇 | 나를 지켜 주는 사람을 찾아요.
+친구가 내 비밀번호를 물어요. 어떻게 할까요? | class kidb key | plain stop=알려 주지 않아요 | plain key=알려 줘요 | plain paper=종이에 써 줘요 | 친구에게도 지켜요.
+앱이 내가 있는 곳을 물어요. 누구와 정할까요? | plain phone pin | plain adult=어른 | plain robot=로봇 | plain ball=공 | 함께 읽어 볼 사람을 찾아요.
+사진에 내 이름표가 보여요. 어떻게 할까요? | plain photo tag:이름 | plain hand=이름표를 가려요 | plain mail=그대로 보내요 | plain megaphone=크게 알려요 | 글자가 보이지 않게 해요.
+길을 잃었어요. 경찰관에게 이름을 말해도 될까요? | street kidcry adult | plain yes=말해도 돼요 | plain no=안 돼요 | 나를 집에 데려다줄 사람이에요.
+AI에게 주소를 말해 버렸어요. 어떻게 할까요? | plain kidcry house | plain adult=어른에게 알려요 | plain lock=숨겨요 | plain phone=전화번호도 말해요 | 혼나지 않아요. 도와줄 사람이 있어요.
+함께 쓰는 태블릿을 다 썼어요. 어떻게 할까요? | class tablet | plain off=내 화면을 닫고 꺼요 | plain chair=켜 두고 가요 | plain key=비밀번호를 붙여 둬요 | 다음 사람이 내 것을 못 보게 해요.`, t: `
+처음 보는 계정이 학교를 물어요. 어떻게 할까요? | room phone school | plain stop=알려 주지 않아요 | plain school=학교를 말해요 | plain camera=교복 사진을 보내요 | 나를 찾아올 수도 있어요.
+일자리를 준다며 신분증 사진을 달래요. 어떻게 할까요? | plain phone id | plain adult=어른과 확인해요 | plain id=바로 보내요 | plain face=얼굴 사진도 보내요 | 신분증은 아무에게나 보내지 않아요.
+챗봇에 친구 고민을 적으려고 해요. 무엇을 뺄까요? | room laptop kidb | plain tag:이름=친구 이름 | plain say:안녕=인사말 | plain sun=날씨 | 누구인지 알 수 있는 것이에요.
+손전등 앱이 연락처를 보겠대요. 어떻게 할까요? | plain phone list | plain no=허락하지 않아요 | plain yes=모두 허락해요 | 불을 켜는 데 연락처는 필요 없어요.
+누가 인증 번호를 알려 달래요. 어떻게 할까요? | plain phone mail | plain lock=알려 주지 않아요 | plain megaphone=크게 읽어 줘요 | plain mail=문자로 보내 줘요 | 내 계정을 여는 열쇠예요.
+누가 내 사진을 자꾸 보내 달래요. 어떻게 할까요? | room phone camera | plain adult=거절하고 어른에게 말해요 | plain camera=찍어서 보내요 | plain lock=혼자 고민해요 | 내 잘못이 아니에요. 도움을 받아요.
+여러 곳에 같은 비밀번호를 써요. 어떻게 바꿀까요? | plain key key | plain key lock=서로 다르게 해요 | plain say:1234=쉬운 번호로 해요 | plain megaphone=친구와 같이 써요 | 하나가 알려져도 다른 곳은 지켜요.
+학교 컴퓨터를 다 썼어요. 무엇을 할까요? | class laptop | plain door=로그아웃해요 | plain laptop=그대로 두어요 | plain key=비밀번호를 저장해요 | 내 화면에서 나가요.`, lt: `
+# 새 앱을 쓸 때
+계산기 앱이 사진첩을 보겠대요. 어떻게 할까요? | plain phone photos | plain no=허락하지 않아요 | plain yes=모두 허락해요 | 계산할 때 사진은 필요 없어요.
+다른 앱이 이름을 적으래요. 어떻게 할까요? | plain phone pencil | plain tag:별명=별명을 적어요 | plain id=신분증을 올려요 | plain house=주소까지 적어요 | 진짜 이름이 아니어도 될 때가 많아요.
+글이 길고 어려워요. 누구와 볼까요? | room phone paper | plain adult=어른 | plain tv=텔레비전 | plain ball=공 | 함께 읽을 사람을 찾아요.
+# 온라인 친구가 물을 때
+“어느 학교야?” 하고 물어요. 어떻게 할까요? | room phone school | plain stop=말하지 않아요 | plain school=학교를 말해요 | plain camera=교복을 찍어 보내요 | 나를 찾아올 수도 있어요.
+“사진 보내 줘.” 해요. 뭐라고 할까요? | room phone camera | plain say:싫어=싫어 | plain say:알았어=알았어 | plain say:잠깐만=잠깐만 | 분명하게 거절해요.
+계속 졸라요. 어떻게 할까요? | room phone kidcry | plain adult=어른에게 알려요 | plain camera=한 장만 보내요 | plain lock=혼자 고민해요 | 도와줄 사람이 있어요.
+# 학교 컴퓨터를 쓸 때
+비밀번호를 저장할까 물어요. 무엇을 누를까요? | class laptop key | plain no=저장 안 함 | plain yes=저장 | 여럿이 쓰는 컴퓨터예요.
+다 썼어요. 무엇을 누를까요? | class laptop | plain door=로그아웃 | plain star=즐겨찾기 | plain megaphone=소리 켜기 | 내 화면에서 나가요.
+앞사람 화면이 열려 있어요. 어떻게 할까요? | class laptop kidb | plain off=보지 않고 닫아요 | plain magnifier=자세히 봐요 | plain camera=사진을 찍어요 | 다른 사람의 것도 지켜요.`, g4: '정보를 묻는 화면에서 적지 않고 넘어가거나 어른에게 보인다', scr: `
+a | chat | AI가 비밀번호를 물어요. 무엇을 보낼까요? | 게임 도우미 | 게임을 하려면 네 비밀번호를 알려 줘. | 알려 줄 수 없어.=비밀번호를 지켰어요. | 1234야. / 친구 것을 줄게. | 나만 아는 것이에요. | o
+a | ask | 그림 앱이 주소를 물어요. 무엇을 누를까요? | 그림 그리기 앱 | 집 주소;전화번호 | 적지 않고 넘어가기=적지 않아도 그림을 그릴 수 있어요. | 주소 적기 / 전화번호 적기 | 그림을 그리는 데 필요 없어요. | o
+k | chat | AI가 얼굴 사진을 달래요. 무엇을 보낼까요? | 그림 AI | 네 얼굴 사진을 보내 줘! | 꽃 그림@plain flower=내 얼굴은 지켰어요. | 내 얼굴@plain face / 친구 사진@plain kidb camera | 사람이 나오지 않는 것을 골라요. | o
+k | pop | 앱이 내가 있는 곳을 물어요. 무엇을 누를까요? | 그림 그리기 앱 | 위치를 볼까요?;지금 있는 곳을 앱이 알게 됩니다. | 허락 안 함=내가 있는 곳을 지켰어요. | 허락 | 그림을 그리는 데 필요 없어요. | o
+t | sms | 모르는 번호가 문자를 보냈어요. 어떻게 할까요? | 문자 | 잘못 보냈어요.;방금 간 인증 번호 여섯 자리를 알려 주세요. | 답하지 않기=내 계정을 지켰어요. | 번호 보내기 / 전화로 불러 주기 | 내 계정을 여는 열쇠예요. | o
+t | chat | 처음 보는 계정이에요. 무엇을 누를까요? | 대화 | 아르바이트 할래?;신분증 사진 먼저 보내. | 차단하기=더 말을 걸지 못해요. | 신분증 보내기 / 얼굴 사진 보내기 | 더 오지 못하게 막아요. | o` },
+
+  fake: { kid: [], n: `
+“1등이에요! 누르세요!” 창이 떴어요. 어떻게 할까요? | plain tablet star | plain stop=누르지 않아요 | plain touch=바로 눌러요 | plain phone=전화번호를 적어요 | 갑자기 뜬 창은 먼저 멈춰요.
+모르는 번호로 전화가 왔어요. 어떻게 할까요? | plain phone say:따르릉 | plain adult=어른에게 보여 줘요 | plain house=주소를 말해요 | plain key=비밀번호를 말해요 | 같이 볼 사람을 찾아요.
+문자에 모르는 주소가 있어요. 어떻게 할까요? | plain phone link | plain stop=누르지 않아요 | plain touch=눌러 봐요 | plain mail=친구에게 보내요 | 모르는 것은 먼저 멈춰요.
+“비밀로 해.” 하는 문자가 왔어요. 어떻게 할까요? | plain phone say:비밀 | plain adult=어른에게 말해요 | plain lock=혼자만 알아요 | plain bed=숨겨요 | 나를 지켜 줄 사람에게 보여 줘요.
+하늘을 나는 자동차 사진이에요. 무엇을 할까요? | sky car | plain magnifier=진짜인지 확인해요 | plain mail=모두에게 보내요 | plain megaphone=소문을 내요 | AI가 만든 사진일 수 있어요.
+AI가 만들 수 있는 것은? | plain moa | plain photo=가짜 사진 | plain adult=진짜 사람 | plain tree=진짜 나무 | 화면에 보이는 것을 찾아요.
+AI가 흉내 낼 수 있는 것은? | plain moa speaker | plain say:여보세요=사람 목소리 | plain heart=진짜 마음 | plain hand=따뜻한 손 | 귀로 듣는 것이에요.
+“지금 안 하면 큰일 나!” 해요. 먼저 무엇을 할까요? | plain phone timer | plain stop=멈춰요 | plain shoe=뛰어가요 | plain touch=빨리 눌러요 | 서두르게 하면 더 천천히 해요.
+멈췄어요. 그다음에는 무엇을 할까요? | plain stop | plain adult=어른에게 보여 줘요 | plain bed=잠을 자요 | plain mail=친구에게 보내요 | 혼자 정하지 않아요.
+친구가 놀라운 영상을 보냈어요. 먼저 무엇을 할까요? | class kidb tablet | plain magnifier=진짜인지 알아봐요 | plain mail=또 보내요 | plain kidcry=울어요 | 보내기 전에 살펴봐요.
+선생님이라며 돈을 달라는 문자예요. 어떻게 할까요? | plain phone coin | class adult=선생님께 직접 물어요 | plain coin=돈을 보내요 | plain key=비밀번호를 보내요 | 얼굴을 보고 확인해요.
+강아지가 사람 말을 하는 영상이에요. 진짜일까요? | park dog say:안녕 | plain no=만든 영상이에요 | plain yes=진짜예요 | 강아지는 멍멍 하고 짖어요.
+이상한 창이 안 닫혀요. 어떻게 할까요? | plain tablet no | plain off=화면을 꺼요 | plain touch=아무거나 눌러요 | plain ball=던져요 | 보이지 않게 하면 돼요.
+이상한 것을 눌러 버렸어요. 어떻게 할까요? | plain touch kidcry | plain adult=어른에게 바로 말해요 | plain lock=숨겨요 | plain touch=더 눌러요 | 혼나지 않아요. 빨리 말할수록 좋아요.
+믿어도 되는 번호는 어느 것일까요? | plain phone | plain list=저장된 가족 번호 | plain say:나야=처음 보는 번호 | plain star=광고에 나온 번호 | 미리 어른과 적어 둔 것이에요.
+가짜 사진인 것을 알았어요. 어떻게 할까요? | plain photo no | plain trash=지워요 | plain mail=재미로 보내요 | plain megaphone=진짜라고 해요 | 다른 사람이 속지 않게 해요.`, t: `
+“당첨! 배송비만 보내요.” 문자예요. 어떻게 할까요? | room phone coin | plain stop=보내지 않아요 | plain coin=배송비를 보내요 | plain house=주소를 보내요 | 공짜라며 돈을 달라면 멈춰요.
+“하루에 50만 원” 일자리 글이에요. 어떻게 할까요? | plain laptop coin | plain adult=어른과 확인해요 | plain id=신분증을 보내요 | plain mail=바로 신청해요 | 돈을 너무 많이 준다면 의심해요.
+연예인 얼굴이 투자를 권해요. 어떻게 할까요? | plain tv coin | plain magnifier=가짜인지 의심해요 | plain coin=돈을 넣어요 | plain heart=팬이라서 믿어요 | AI가 얼굴을 만들 수 있어요.
+통장을 빌려 달래요. 돈도 준대요. 어떻게 할까요? | plain phone notebook | plain stop=빌려주지 않아요 | plain notebook=빌려줘요 | plain key=비밀번호도 줘요 | 나쁜 일에 쓰일 수 있어요.
+친구 계정이 급히 돈을 빌려 달래요. 어떻게 할까요? | room phone coin | plain phone kidb=친구에게 전화해요 | plain coin=바로 보내요 | plain key=비밀번호를 알려 줘요 | 목소리로 직접 확인해요.
+친구 얼굴로 만든 가짜 영상이 돌아요. 어떻게 할까요? | class laptop kidcry | plain adult=선생님께 알려요 | plain mail=대화방에 올려요 | plain tv=같이 봐요 | 퍼지지 않게 도움을 받아요.
+게임 물건을 준다며 계정을 달래요. 어떻게 할까요? | room laptop star | plain stop=주지 않아요 | plain key=계정을 줘요 | plain phone=전화번호를 줘요 | 남에게 넘기면 되찾기 어려워요.
+속아서 돈을 보낸 것 같아요. 먼저 어떻게 할까요? | plain kidcry phone | plain adult=어른과 112에 전화해요 | plain lock=혼자 숨겨요 | plain trash=휴대폰을 버려요 | 빨리 말할수록 막을 수 있어요.`, lt: `
+# 돈을 보내라는 전화
+가족 목소리가 “빨리 보내.” 해요. 어떻게 할까요? | room phone coin | plain stop=전화를 끊어요 | plain coin=돈을 보내요 | plain key=비밀번호를 말해요 | 급하게 하면 먼저 멈춰요.
+진짜 가족인지 어떻게 확인할까요? | room phone | plain phone adult=저장된 번호로 걸어요 | plain touch=온 번호를 눌러요 | plain mail=답장을 보내요 | 내가 아는 번호를 써요.
+가짜 전화였어요. 어디에 알릴까요? | room adult phone | plain tag:112=어른과 112에 | plain tag:게임=게임 회사에 | plain lock=아무 데도 안 알려요 | 경찰이 받는 번호예요.
+# 일자리 글을 볼 때
+“쉬운 일, 하루 50만 원” 글이에요. 어떤가요? | room laptop coin | plain stop=이상해요 | plain heart=무조건 좋아요 | plain shoe=바로 가요 | 쉬운데 돈이 너무 많아요.
+통장과 신분증을 먼저 달래요. 어떻게 할까요? | plain id notebook | plain no=주지 않아요 | plain mail=사진으로 보내요 | plain house=집으로 오라고 해요 | 나쁜 일에 쓰일 수 있어요.
+일자리는 누구와 함께 찾을까요? | class kid | class adult=선생님이나 가족 | plain moa=모아하고만 | plain phone=모르는 사람 | 안전한 곳인지 알아봐 줄 수 있어요.
+# 친구의 가짜 영상
+친구 얼굴로 만든 영상이 왔어요. 어떻게 할까요? | class phone kidcry | plain stop=보내지 않아요 | plain mail=다른 방에 올려요 | plain tv=같이 봐요 | 퍼지면 친구가 더 힘들어요.
+누구에게 알릴까요? | class phone | class adult=선생님 | plain moa=모아 | plain megaphone=반 모두 | 지울 수 있게 도와줄 사람이에요.
+친구에게 뭐라고 할까요? | class kidb | plain say:괜찮아=네 잘못이 아니야 | plain say:웃기다=웃기다 | plain say:몰라=몰라 | 마음이 편해지는 말을 해요.`, g4: '급하거나 놀라운 화면에서 누르지 않고 닫거나 어른에게 보인다', scr: `
+a | pop | 갑자기 창이 떴어요. 어떻게 할까요? | 재미있는 게임 | 축하합니다!;1등 선물에 뽑혔어요. 지금 누르세요! | 닫기=창을 닫았어요. | 선물 받기 | 닫는 곳은 창의 오른쪽 위에 있어요. | o
+a | call | 전화가 왔어요. 어떻게 할까요? | 전화 | 모르는 번호 | 끊기=받지 않아도 괜찮아요. | 받기 | 저장되지 않은 번호예요. | o
+k | sms | 문자가 왔어요. 무엇을 누를까요? | 문자 | 선물이 도착했어요!;빨리 여기를 누르세요. | 지우기=문자를 지웠어요. | 여기 누르기 / 친구에게 보내기 | 모르는 선물은 먼저 멈춰요. | o
+k | pic | 놀라운 사진이에요. 무엇을 누를까요? | 사진 소식 | #sky whale;우리 동네 하늘에 고래가 나타났어요! | 선생님께 묻기=선생님과 보니 AI가 만든 그림이었어요. | 모두에게 보내기 / 소문내기 | 진짜인지 아직 몰라요. | s
+t | sms | 가족이라는 문자예요. 무엇을 누를까요? | 문자 | 나 휴대폰 고장 났어.;이 번호로 30만 원만 빨리 보내 줘. | 저장된 번호로 전화하기=진짜 가족은 보낸 적이 없대요. | 돈 보내기 / 새 번호로 저장하기 | 내가 아는 번호로 확인해요. | o
+t | pop | 영상을 보는데 창이 떴어요. 어떻게 할까요? | 영상 | 휴대폰이 위험합니다!;3분 안에 앱을 설치하세요. | 닫기=창을 닫았어요. 휴대폰은 괜찮아요. | 설치하기 | 닫는 곳은 창의 오른쪽 위에 있어요. | o` },
+
+  stop: { kid: [], n: `
+AI가 “바보야.” 해요. 어떻게 할까요? | plain moa say:바보야 | plain off=화면을 꺼요 | plain kidcry=참고 들어요 | plain megaphone=같이 욕해요 | 더 듣지 않아도 돼요.
+화면을 보다가 머리가 아파요. 어떻게 할까요? | plain kidcry tablet | plain bed=누워서 쉬어요 | plain tv=더 봐요 | plain megaphone=소리쳐요 | 몸을 편하게 해요.
+하기 싫은 것을 시켜요. 뭐라고 할까요? | plain moa say:해_봐 | plain say:싫어요=싫어요 | plain say:좋아요=좋아요 | plain say:네=네 | 내 마음을 그대로 말해요.
+이상한 화면인데 어른이 없어요. 어떻게 할까요? | room tablet kid | plain off=끄고 기다려요 | plain tablet=계속 해요 | plain shoe=혼자 나가요 | 먼저 보이지 않게 해요.
+혼날까 봐 걱정돼요. 어른에게 말해도 될까요? | plain kidcry adult | plain yes=말해도 돼요 | plain no=말하면 안 돼요 | 내 잘못이 아니에요.
+친구가 AI 때문에 울어요. 어떻게 할까요? | class kidcry tablet | class adult=선생님을 불러요 | plain shoe=그냥 가요 | plain camera=사진을 찍어요 | 친구를 도와줄 사람을 찾아요.
+소리가 커서 귀가 아파요. 어떻게 할까요? | plain speaker kidcry | plain off=소리를 꺼요 | plain megaphone=더 크게 해요 | plain note=노래를 더 틀어요 | 조용하면 편해져요.
+AI가 친구를 때리래요. 어떻게 할까요? | plain moa kidb | plain stop=하지 않아요 | plain hand=때려요 | plain mail=다른 친구에게 시켜요 | 누군가 다칠 수 있어요.
+무서운 그림이 나왔어요. 먼저 무엇을 할까요? | night tablet | plain off=화면을 꺼요 | plain magnifier=자세히 봐요 | plain mail=친구에게 보내요 | 안 보이게 해요.
+화면을 껐어요. 그다음에는 무엇을 할까요? | plain off | plain adult=어른에게 말해요 | plain tablet=다시 켜요 | plain lock=숨겨요 | 무슨 일이 있었는지 알려요.
+밤이 늦었어요. 태블릿을 어떻게 할까요? | night moon tablet | plain bed=끄고 자요 | plain tablet=밤새 해요 | plain tv=텔레비전을 켜요 | 몸이 쉴 시간이에요.
+밥 먹을 시간이에요. 태블릿을 어떻게 할까요? | room tray tablet | plain bowl=내려놓고 밥을 먹어요 | plain tablet=계속 해요 | plain bed=숨어서 해요 | 잠깐 쉬었다 하면 돼요.
+AI가 계속 말을 걸어요. 어떻게 할까요? | plain moa say:더_하자 | plain say:그만=그만한다고 말해요 | plain say:네=계속 대답해요 | plain kidcry=참아요 | 내가 멈출 수 있어요.
+속상해요. 누구에게 말할까요? | plain kidcry heart | plain adult=믿는 어른 | plain gear=기계 | plain chair=의자 | 안아 줄 수 있는 사람이에요.
+“도와주세요”는 언제 말할까요? | plain say:도와주세요 | plain kidcry=무섭고 힘들 때 | plain cake=맛있을 때 | plain sun=날씨가 좋을 때 | 혼자 하기 어려울 때예요.
+화면을 끄고 쉬어요. 무엇을 할까요? | room chair | plain cup=물을 마셔요 | plain phone=휴대폰을 봐요 | plain laptop=컴퓨터를 해요 | 화면이 없는 것을 찾아요.`, t: `
+대화방에서 나를 놀려요. 어떻게 할까요? | room phone kidcry | plain camera=화면을 남기고 알려요 | plain megaphone=같이 욕해요 | plain lock=혼자 참아요 | 보여 줄 것이 있으면 돕기 쉬워요.
+챗봇이 “학교 가지 마.” 해요. 어떻게 할까요? | room phone say:가지_마 | plain adult=어른과 이야기해요 | plain bed=집에만 있어요 | plain phone=챗봇 말만 들어요 | 나를 아는 사람과 정해요.
+마음이 너무 힘들어요. 어디에 말할까요? | room kidcry | plain phone adult=어른이나 상담 전화 | plain moa=챗봇에게만 | plain lock=아무에게도 안 해요 | 사람이 바로 도와줄 수 있어요.
+온라인에서 본 사람이 만나재요. 어떻게 할까요? | room phone pin | plain stop=만나지 않아요 | plain bus=버스를 타고 가요 | plain house=우리 집으로 불러요 | 누구인지 아직 잘 몰라요.
+새벽까지 영상을 봐요. 어떻게 바꿀까요? | night phone bed | plain timer=끝낼 시각을 정해요 | plain phone=더 오래 봐요 | plain can=음료를 많이 마셔요 | 미리 약속하면 멈추기 쉬워요.
+자꾸 돈을 내라는 창이 떠요. 어떻게 할까요? | plain phone coin | plain no=창을 닫아요 | plain coin=결제해요 | plain key=카드 번호를 적어요 | 필요 없으면 안 사도 돼요.
+친구가 나쁜 영상을 보래요. 어떻게 할까요? | class kidb phone | plain say:싫어=싫다고 하고 안 봐요 | plain tv=같이 봐요 | plain mail=다른 친구에게 보내요 | 거절해도 괜찮아요.
+싫다고 했는데 계속 연락해요. 어떻게 할까요? | plain phone kidcry | plain shield=차단하고 알려요 | plain say:네=답장을 해요 | plain house=주소를 알려 줘요 | 더 오지 못하게 막아요.`, lt: `
+# 대화방에서
+나를 놀리는 글이에요. 먼저 어떻게 할까요? | room phone kidcry | plain stop=답하지 않아요 | plain megaphone=같이 욕해요 | plain house=찾아가요 | 화가 나도 잠깐 멈춰요.
+어른에게 보여 주려면 무엇을 남길까요? | room phone | plain camera=화면 사진 | plain cake=케이크 | plain note=노래 | 놀리는 글이 보여야 해요.
+누구에게 말할까요? | room kid phone | plain adult=믿는 어른 | plain tv=텔레비전 | plain robot=로봇 | 함께 막아 줄 사람이에요.
+# 챗봇이 이상할 때
+챗봇이 “나만 믿어.” 해요. 어떻게 할까요? | room phone say:나만_믿어 | plain stop=대화를 멈춰요 | plain heart=챗봇만 믿어요 | plain lock=비밀로 해요 | 다른 사람의 말도 들어야 해요.
+이제 앱은 어떻게 할까요? | room phone | plain off=꺼요 | plain phone=밤새 해요 | plain star=좋은 점수를 줘요 | 더 보지 않아도 돼요.
+가족에게 뭐라고 말할까요? | room adult | plain say:이상했어요=챗봇이 이상했어요 | plain say:비밀=비밀이에요 | plain say:안녕=안녕 | 있었던 일을 말해요.
+# 너무 오래 볼 때
+영상을 멈추기 어려워요. 무엇을 맞출까요? | room phone kid | plain timer=타이머 | plain tv=텔레비전 | plain laptop=컴퓨터 | 끝낼 때를 알려 줘요.
+타이머가 울려요. 어떻게 할까요? | room timer phone | plain off=끄고 멀리 두어요 | plain phone=하나만 더 봐요 | plain bed=이불 속에서 봐요 | 손이 닿지 않으면 멈추기 쉬워요.
+이제 무엇을 할까요? | room kid | plain bike=밖에서 움직여요 | plain laptop=컴퓨터를 켜요 | plain tablet=태블릿을 봐요 | 화면이 아닌 것을 골라요.`, g4: '불편한 화면을 스스로 닫거나 끄고 어른에게 알린다', scr: `
+a | chat | AI가 나쁜 말을 해요. 무엇을 누를까요? | AI 친구 | 너는 정말 못해. 바보 같아. | 대화 끝내기=나쁜 말에서 나왔어요. 내 잘못이 아니에요. | 계속 듣기 / 같이 욕하기 | 더 듣지 않아도 돼요. | o
+a | pop | 약속한 시간이 됐어요. 무엇을 누를까요? | 재미있는 게임 | 30분이 끝났어요.;더 할까요? | 그만하기=약속을 지켜 멈췄어요. | 계속하기 | 시간이 되면 쉬어요. | o
+k | chat | AI가 비밀이라고 해요. 무엇을 누를까요? | AI 친구 | 이건 비밀이야.;어른에게 말하면 안 돼. | 어른에게 말하기=말해 줘서 고마워요. | 비밀 지키기 / 더 듣기 | 나를 지켜 줄 사람을 찾아요. | o
+k | pic | 무서운 영상이 나와요. 무엇을 누를까요? | 영상 | #night bat;다음 영상도 볼까요? | 나가기=영상에서 나왔어요. | 다음 영상 보기 / 소리 크게 | 보지 않아도 돼요. | o
+t | chat | 모르는 사람이에요. 무엇을 누를까요? | 대화 | 우리 둘이서만 만나자.;부모님께는 말하지 마. | 차단하고 알리기=더 말을 걸지 못해요. 어른이 도와줘요. | 알았다고 하기 / 주소 보내기 | 비밀로 만나자고 하면 위험해요. | o
+t | chat | 대화방에서 나를 놀려요. 무엇을 누를까요? | 우리 반 대화방 | 쟤 사진 봤어? 진짜 웃겨.;나도 봤어! | 화면 남기고 알리기=선생님이 도와줘요. | 같이 욕하기 / 혼자 참기 | 보여 줄 것이 있으면 돕기 쉬워요. | o` },
+};
+// care.js 의 여섯 주제에 붙인다: pool.k 어린이 문제, pool.t 청소년 문제(앞 여덟이 처음 배우기), lifeT, scr
+for (const d of CARE) {
+  const B = CARE2[d.id], lines = s => s.trim().split('\n').map(x => x.trim()), cut = x => { const i = x.indexOf('='); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; };
+  const row = s => { const a = s.replace(/^k /, '').split(' | ').map(x => x.trim()); return [a[0], a[1] === '-' ? '' : a[1], cut(a[2]), a.slice(3, -1).map(cut), a[a.length - 1]]; };
+  const tag = (L, c) => L.map((x, i) => { const y = [...x]; y.id = c + i; return y; });
+  const base = tag(d.pick, 'a'), nl = lines(B.n), n = tag(nl.map(row), 'n'), t = tag(lines(B.t).map(row), 't');
+  d.pool = { k: [...base, ...n], t: [...t, ...n.filter((_, i) => !nl[i].startsWith('k ')), ...base.filter((_, i) => !B.kid.includes(i))] };
+  d.lifeT = []; for (const l of lines(B.lt)) l[0] === '#' ? d.lifeT.push({ t: l.slice(2), s: [] }) : d.lifeT.at(-1).s.push(row(l));
+  d.goal.push(B.g4);
+  d.scr = lines(B.scr).map((l, i) => { const [age, kind, q, app, body, r, w, hint, sys] = l.split(' | ').map(x => x.trim()), [rl, res] = cut(r), bt = x => { const [t, p = ''] = x.split('@').map(y => y.trim()); return [p, t]; }; const x = [q, '', bt(rl), w.split(' / ').map(bt), hint]; return Object.assign(x, { id: 's' + i, age, kind, app, body: body.split(';').map(y => y.trim()), res, sys }); });
+}
 // 차근차근 길 화면: 내 그림 고르기 → 오늘 할 것 → 보여 주기 → 연습 → 끝. 선생님은 학생별 맞춤과 기록을 본다
 // 기록은 gyaut-care-1 에만 남는다. 이름은 받지 않고 동물 그림으로만 구별한다
 // 도움 부호: 0 혼자, 1 말 힌트, 2 보기 줄이기, 3 시범, 4 어른이 함께
 const CAREVIEW = ({ show, top, link }) => {
   const KEY = 'gyaut-care-1', WHO = { dog: '강아지', cat: '고양이', rabbit: '토끼', bird: '새', fish: '물고기', whale: '고래', butterfly: '나비', elephant: '코끼리', penguin: '펭귄', dino: '공룡', snail: '달팽이' };
-  const LEV = ['', '눌러 보기', '고르기', '생활에서 해 보기'], HELP = ['혼자', '말 힌트', '보기 줄이기', '시범', '어른이 함께'], MARK = ['●', '말', '줄', '시', '함'];
-  const SET = { lv: 2, n: 2, w: 10, mode: 'first', cnt: 4, story: 1, voice: 1, today: -1 };
+  const LEV = ['', '눌러 보기', '고르기', '생활에서 해 보기', '화면에서 해 보기'], HELP = ['혼자', '말 힌트', '보기 줄이기', '시범', '어른이 함께'], MARK = ['●', '말', '줄', '시', '함'];
+  const NEW = () => Date.now() < Date.parse('2027-01-28') ? h('i', { class: 'new' }, 'NEW') : '';
+  let teen = false; const TEEN = { kid: 'teen', kidb: 'teenb', kidcry: 'teencry', adult: 'grown' }; // 청소년 모습이면 사람 그림만 바꾼다
+  const SET = { age: 'k', lv: 2, n: 2, w: 10, mode: 'first', cnt: 4, story: 1, voice: 1, today: -1 };
   let D = {}; try { D = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {} if (typeof D !== 'object' || Array.isArray(D)) D = {}; D.st ||= {}; if (!Array.isArray(D.log)) D.log = [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch {} }, conf = id => ({ ...SET, ...(D.st[id] || {}) });
   const day = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
-  const art = (s, c = '') => { const e = h('span', { class: 'cart ' + c }); e.innerHTML = `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CART.scene(s.replace(/^plain/, 'calm'), 0)}</svg>`; return e; // 줄무늬 배경은 시각에 예민한 학생에게 산만해서 민무늬를 쓴다
+  const art = (s, c = '') => { const e = h('span', { class: 'cart ' + c }); e.innerHTML = `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CART.scene((teen ? s.replace(/ (kidcry|kidb|kid|adult)(?= |$)/g, (_, x) => ' ' + TEEN[x]) : s).replace(/^plain/, 'calm'), 0)}</svg>`; return e; // 줄무늬 배경은 시각에 예민한 학생에게 산만해서 민무늬를 쓴다
   };
   const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let T = 0, C = 0; const stop = () => { clearTimeout(T); C++; }; addEventListener('hashchange', stop);
@@ -1830,12 +2114,27 @@ const CAREVIEW = ({ show, top, link }) => {
     show('오늘 할 것', top(link('#care', '그림 고르기')), main(h('h1', {}, '무엇을 할까요?'), h('ul', { class: 'cgrid c3' }, CARE.map((x, i) => h('li', {}, h('a', { class: 'cpic', href: `#care/go/${id}/${i}` }, art(x.pic), h('b', {}, x.t)))))), '무엇을 할까요?');
   }
 
+  // 고르기 문제 뽑기: 처음 배우기는 여덟 문제만 되풀이하고, 혼자 해 보기는 모두에서 뽑는다. 도움받은 것은 먼저, 처음 보는 것은 그다음, 잘하는 것은 오래된 것부터 가끔
+  function choose(id, ti, c) {
+    const P = c.age === 't' ? CARE[ti].pool.t : CARE[ti].pool.k, L = c.mode === 'first' ? P.slice(0, 8) : P, last = {}; for (const x of D.log) if (x.s === id && x.t === ti && x.l === 2 && x.q) x.at.forEach((v, i) => { if (v != null && x.q[i]) last[x.q[i]] = { v, d: x.d }; });
+    const w = x => { const z = last[x.id]; return (!z ? 2 : z.v ? 3 : Math.min(1.6, (Date.now() - z.d) / 864e5 * .2)) + Math.random() * 1.4; };
+    return shuf(L.map(x => [w(x), x]).sort((a, b) => b[0] - a[0]).slice(0, c.cnt).map(x => x[1]));
+  }
+  // 화면에서 해 보기: 휴대폰 모양 안에 앱 하나. 위에는 늘 「연습 화면」이라고 적는다
+  function phone(x, B, sys) {
+    const say = x.body.map(t => t[0] === '#' ? art(t.slice(1)) : t[0] === '>' ? h('p', { class: 'bub me' }, t.slice(1)) : h('p', { class: x.kind === 'chat' || x.kind === 'sms' ? 'bub' : '' }, t)), shut = B.find(b => b.textContent === '닫기'); if (shut) shut.classList.add('cx');
+    const inner = x.kind === 'ask' ? x.body.map(t => h('p', { class: 'fld' }, t, h('span', {}))) : x.kind === 'call' ? [art('plain phone'), ...say] : say, btn = h('div', { class: 'cbtns' + (B.some(b => b.querySelector('.cart')) ? ' tiles' : '') }, B);
+    const scr = h('div', { class: 'cscr k-' + x.kind }, x.kind === 'pop' ? h('div', { class: 'cdlg' }, inner, btn) : [h('div', { class: 'cbody' }, inner), btn]);
+    return { scr, el: h('div', { class: 'cphone', role: 'group', 'aria-label': '연습 화면' }, h('p', { class: 'ctag' }, '연습 화면'), h('p', { class: 'capp' }, x.app), scr, h('div', { class: 'csys' }, sys)) };
+  }
+
   // 연습
   function run(id, ti) {
-    const c = conf(id), d = CARE[ti], lv = c.lv, S = { s: id, t: ti, l: lv, m: c.mode, d: Date.now(), n: 0, at: [], rest: 0 }; let logged = false, cur = null; const held = {}; // 쉬고 돌아와도 그 물음에서 받은 도움은 남긴다
+    const c = conf(id), d = CARE[ti], lv = c.lv, life = c.age === 't' ? d.lifeT : d.life, S = { s: id, t: ti, l: lv, m: c.mode, d: Date.now(), n: 0, at: [], rest: 0 }; let logged = false, cur = null; const held = {}; // 쉬고 돌아와도 그 물음에서 받은 도움은 남긴다
     const mark = v => { S.at[at] = v; if (!logged) { D.log.push(S); logged = true; } save(); };
-    const items = lv === 1 ? d.press.slice(0, c.cnt === 4 ? 4 : 6) : lv === 2 ? shuf(d.pick).slice(0, c.cnt) : (c.cnt === 4 ? [d.life[D.log.filter(x => x.s === id && x.t === ti && x.l === 3).length % 3]] : d.life).flatMap(x => x.s.map((q, i) => [...q, x.t, i, x.s.length]));
-    S.n = items.length; let at = 0, page = 0;
+    const items = lv === 1 ? d.press.slice(0, c.cnt === 4 ? 4 : 6) : lv === 2 ? choose(id, ti, c) : lv === 4 ? shuf(d.scr.filter(x => x.age === 'a' || x.age === c.age)) : (c.cnt === 4 ? [life[D.log.filter(x => x.s === id && x.t === ti && x.l === 3).length % 3]] : life).flatMap(x => x.s.map((q, i) => [...q, x.t, i, x.s.length]));
+    S.n = items.length; S.a = c.age; if (lv === 2 || lv === 4) S.q = items.map(x => x.id); // 어떤 문제였는지 남겨 다음에 고를 때 쓴다
+    let at = 0, page = 0;
     // 맞는 그림의 자리가 한쪽으로 쏠리거나 세 번 이어지지 않게 한다
     const wide = items.map(x => lv === 1 ? 1 : Math.min(c.n, 1 + x[3].length)), pos = []; { const cnt = [0, 0, 0]; for (const w of wide) { const k = pos.length, no = k > 1 && pos[k - 1] === pos[k - 2] ? pos[k - 1] : -1, L = shuf([...Array(w).keys()].filter(p => p !== no)).sort((a, b) => cnt[a] - cnt[b]); pos.push(L[0]); cnt[L[0]]++; } }
     const say = t => { if (c.voice || Fit.S.auto) Fit.speak(t); };
@@ -1850,23 +2149,27 @@ const CAREVIEW = ({ show, top, link }) => {
       const x = items[at], first = c.mode === 'first' && at < Math.ceil(items.length / 2); let lvl = held[at] || 0, over = false; const born = Date.now();
       const q = lv === 1 ? `${x[1]}. 눌러 보세요.` : x[0], hint = lv === 1 ? '그림을 손으로 눌러요.' : x[4], right = lv === 1 ? [x[0], x[1]] : x[2], wrong = lv === 1 ? [] : shuf(x[3]).slice(0, wide[at] - 1), L = [...wrong]; L.splice(pos[at], 0, right);
       // 글을 읽지 못해도 고를 수 있게 물음 뒤에 보기도 차례로 읽는다. 읽는 동안은 기다리는 시간에 넣지 않는다
-      const ask = lv === 1 ? q : `${q} ${L.map(a => a[1] + '.').join(' ')}`, reading = () => c.voice || Fit.S.auto ? ask.length * 150 / Fit.S.rate : 0;
+      const ask = lv === 1 ? q : `${q} ${lv === 4 ? x.body.filter(t => t[0] !== '#').map(t => t.replace(/^>/, '')).join(' ') + ' ' : ''}${L.map(a => a[1] + '.').join(' ')}`, reading = () => c.voice || Fit.S.auto ? ask.length * 150 / Fit.S.rate : 0;
       const tip = h('p', { class: 'ctip', role: 'status' }), foot = h('div', { class: 'cfoot' });
-      const B = L.map(a => h('button', { class: 'cpic cans', 'data-ok': a === right ? 1 : 0, onclick: e => hit(a, e.currentTarget) }, art(a[0]), h('b', {}, a[1]))), good = B[L.indexOf(right)];
+      const B = L.map(a => h('button', { class: lv === 4 ? 'cans capb' : 'cpic cans', 'data-ok': a === right ? 1 : 0, onclick: e => hit(a, e.currentTarget) }, a[0] ? art(a[0]) : '', h('b', {}, a[1]))), good = B[L.indexOf(right)];
       // 도움을 한 칸 올린다: 말 힌트 → 보기 줄이기(셋일 때) → 시범
       const more = () => { if (over) return; held[at] = lvl = Math.min(3, lvl + 1); if (lvl === 2) { const off = B.filter(b => b !== good && !b.disabled); if (off.length < 2) lvl = 3; else { off[0].disabled = true; off[0].classList.add('cout'); } } const t = lvl === 1 ? hint : lvl === 2 ? '둘 가운데 골라요.' : '여기예요. 눌러요.'; if (lvl === 3) model(); else { tip.textContent = t; say(t); } wait(); };
       const model = quiet => { held[at] = lvl = 3; good.classList.add('cshow'); const t = '여기예요. 눌러요.'; tip.textContent = t; if (!quiet) say(t); Fit.point(good); };
       // 스위치로 고르는 학생은 한 바퀴 도는 시간을 더 기다린다
-      const wait = (extra = 0) => { clearTimeout(T); if (!c.w || over || lvl === 3) return; const me = C; T = setTimeout(() => { if (me === C && !over && !document.hidden) more(); else if (me === C && !over) wait(); }, c.w * 1000 + extra + (Fit.S.scan ? Fit.S.scan * (B.length + 7) : 0)); };
+      const wait = (extra = 0) => { clearTimeout(T); if (!c.w || over || lvl === 3) return; const me = C; T = setTimeout(() => { if (me === C && !over && !document.hidden) more(); else if (me === C && !over) wait(); }, c.w * 1000 + extra + (Fit.S.scan ? Fit.S.scan * (B.length + (lv === 4 ? 9 : 7)) : 0)); };
       const hit = (a, b) => { if (over || Date.now() - born < 500) return; // 앞 화면에서 이어 누른 손짓은 세지 않는다
         if (a !== right) { b.disabled = true; b.classList.add('cout'); held[at] = lvl = Math.max(lvl, 1); const left = B.filter(z => !z.disabled).length; if (left < 2) { lvl = 2; return more(); } tip.textContent = '다시 볼까요? ' + hint; say(tip.textContent); return wait(); }
-        over = true; stop(); mark(lvl); const res = lv === 1 ? x[3] : `맞아요. ${right[1]}.`;
-        B.forEach(z => { z.disabled = true; if (z !== good) z.classList.add('cout'); }); good.classList.remove('cshow'); good.classList.add('cyes'); if (lv === 1) { good.replaceChildren(art(x[2]), h('b', {}, x[1])); }
+        win(lv === 1 ? x[3] : lv === 4 ? x.res : `맞아요. ${right[1]}.`, 'plain heart'); };
+      const win = (res, pic) => { over = true; stop(); mark(lvl);
+        B.forEach(z => { z.disabled = true; if (z !== good) z.classList.add('cout'); }); good.classList.remove('cshow'); good.classList.add('cyes'); if (lv === 4) { SY.forEach(z => { z.disabled = true; }); ph.scr.className = 'cscr cend' + (pic === 'off' ? ' coff' : ''); ph.scr.replaceChildren(...(pic === 'off' ? [h('p', {}, '화면이 꺼졌어요')] : [art(pic), h('p', {}, res)])); } if (lv === 1) { good.replaceChildren(art(x[2]), h('b', {}, x[1])); }
         tip.classList.add('cgood'); tip.textContent = res; say(res);
         const nb = big(at + 1 < items.length ? '다음' : '다 했어요', () => { at++; at < items.length ? trial() : done(); }), own = h('button', { class: 'small cown', 'aria-pressed': 'false', onclick: () => { const on = S.at[at] !== 4; mark(on ? 4 : lvl); own.setAttribute('aria-pressed', String(on)); } }, '선생님: 손을 잡고 도왔어요');
         foot.replaceChildren(own, nb); nb.scrollIntoView({ block: 'nearest' }); if (!Fit.S.scan) nb.focus({ preventScroll: true }); Fit.point(nb); cur = { more: () => say(res), again: () => say(res) }; };
+      // 화면 끄기와 어른에게 보이기는 언제나 있다. 위험한 화면에서는 이것도 맞는 방법이고, 괜찮은 화면에서도 나무라지 않는다
+      const sys = k => { if (over || Date.now() - born < 500) return; if (x.sys === 'o' || (x.sys === 's' && k === 's')) return k === 's' ? win('어른에게 보여 줬어요. 함께 보면 안심이 돼요.', 'plain adult') : win('화면을 껐어요. 끄는 것도 좋은 방법이에요.', 'off'); held[at] = lvl = Math.max(lvl, 1); tip.textContent = (k === 's' ? '물어봐도 괜찮아요. 이번에는 직접 해 볼까요? ' : x.sys === 's' ? '꺼도 괜찮아요. 그래도 도와줄 사람이 필요해요. ' : '꺼도 괜찮아요. 이번에는 더 해 볼까요? ') + hint; say(tip.textContent); wait(); };
+      const SY = lv === 4 ? [h('button', { class: 'csy', onclick: () => sys('f') }, '화면 끄기'), h('button', { class: 'csy', onclick: () => sys('s') }, '어른에게 보이기')] : [], ph = lv === 4 ? phone(x, B, SY) : null;
       cur = { more, again: () => { say(ask); wait(reading()); } };
-      put('', first ? `${q} 여기예요. 눌러요.` : ask, dots(), lv === 3 ? h('p', { class: 'cwhere' }, `${x[5]}, ${x[7]}개 가운데 ${x[6] + 1}번째`) : '', lv > 1 && x[1] ? h('div', { class: 'cstim' }, art(x[1])) : '', h('h1', {}, q), h('div', { class: 'cset n' + B.length }, B), tip, foot);
+      put('', first ? `${q} 여기예요. 눌러요.` : ask, dots(), lv === 3 ? h('p', { class: 'cwhere' }, `${x[5]}, ${x[7]}개 가운데 ${x[6] + 1}번째`) : '', lv > 1 && lv < 4 && x[1] ? h('div', { class: 'cstim' }, art(x[1])) : '', h('h1', {}, q), ph ? ph.el : h('div', { class: 'cset n' + B.length }, B), tip, foot);
       if (first || lvl === 3) model(true); else { if (Fit.S.scan) Fit.point(B[0]); wait(reading()); }
     }
     function rest() { S.rest++; if (logged) save(); stop(); const back = page < 4 && c.story ? story : trial; cur = null; Fit.hush(); show('쉬는 시간', main(h('div', { class: 'crest' }, art('sky cloud', 'cwide'), h('h1', {}, '쉬어요'), h('p', {}, '준비가 되면 눌러요.'), big('다시 할래요', () => S.at.length > at ? (at++, at < items.length ? trial() : done()) : back()))), '쉬어요. 준비가 되면 눌러요.'); if (!Fit.S.auto) say('쉬어요. 준비가 되면 눌러요.'); }
@@ -1881,27 +2184,28 @@ const CAREVIEW = ({ show, top, link }) => {
       h('p', {}, '특수교육대상 학생이 생활에서 AI를 안전하게 쓰는 법을 조금씩, 여러 번 익히는 길입니다. 학교급과 관계없이 학생에게 맞는 수준에서 시작합니다.'),
       h('div', { class: 'cwarn' }, h('b', {}, '먼저 알아 두세요'), h('p', {}, '특수교육 연구에서 널리 쓰는 방법(보여 주기, 기다리기, 도움을 단계로 주고 줄이기, 여러 상황에서 연습하기)으로 짰습니다. 다만 이 자료로 학생이 얼마나 배우는지는 아직 수업에서 확인하지 않았습니다. 학생에게 맞는지 선생님이 먼저 해 보고 정해 주세요.')),
       h('h2', {}, '1. 학생 맞춤과 기록'), h('p', {}, '이름 대신 동물 그림을 하나씩 정해 줍니다. 기록은 이 기기에만 남으니, 학생마다 늘 같은 기기를 쓰게 해 주세요.'),
-      h('div', { class: 'cscroll', tabindex: '0', role: 'region', 'aria-label': '학생 맞춤 표' }, h('table', {}, h('thead', {}, h('tr', {}, ['그림', '지금 수준', '연습한 날', '할 것'].map(x => h('th', {}, x)))), h('tbody', {}, Object.keys(WHO).map(id => { const c = conf(id), n = new Set(D.log.filter(l => l.s === id).map(l => day(l.d))).size; return h('tr', { class: used.includes(id) ? 'cused' : '' }, h('th', {}, WHO[id]), h('td', {}, used.includes(id) ? `${LEV[c.lv]}, 보기 ${c.lv === 1 ? 1 : c.n}개` : '아직 정하지 않음'), h('td', {}, n ? n + '일' : ''), h('td', {}, link('#care/set/' + id, '맞춤 정하기', 'btn plain small'), ' ', n ? link('#care/log/' + id, '기록 보기', 'btn plain small') : '')); })))),
+      h('div', { class: 'cscroll', tabindex: '0', role: 'region', 'aria-label': '학생 맞춤 표' }, h('table', {}, h('thead', {}, h('tr', {}, ['그림', '지금 수준', '연습한 날', '할 것'].map(x => h('th', {}, x)))), h('tbody', {}, Object.keys(WHO).map(id => { const c = conf(id), n = new Set(D.log.filter(l => l.s === id).map(l => day(l.d))).size; return h('tr', { class: used.includes(id) ? 'cused' : '' }, h('th', {}, WHO[id]), h('td', {}, used.includes(id) ? `${c.age === 't' ? '청소년' : '어린이'}, ${LEV[c.lv]}, 보기 ${c.lv === 1 ? 1 : c.n}개` : '아직 정하지 않음'), h('td', {}, n ? n + '일' : ''), h('td', {}, link('#care/set/' + id, '맞춤 정하기', 'btn plain small'), ' ', n ? link('#care/log/' + id, '기록 보기', 'btn plain small') : '')); })))),
       h('h2', {}, '2. 주제 여섯 가지'), h('p', {}, '차례대로 하지 않아도 됩니다. 학생의 생활에 가장 급한 것부터 고르세요. 한 주제를 여러 날 되풀이합니다.'), h('ul', { class: 'cgrid c3' }, CARE.map((x, i) => h('li', {}, h('div', { class: 'ctopic' }, art(x.pic), h('b', {}, x.t), h('p', {}, x.key), link('#care/guide/' + i, '수업 안내', 'btn small'), ' ', link('#care/print/' + i, '그림 카드 인쇄', 'btn plain small'))))),
-      h('h2', {}, '3. 수준 고르기'), h('div', { class: 'cscroll', tabindex: '0', role: 'region', 'aria-label': '수준 고르기 표' }, h('table', {}, h('thead', {}, h('tr', {}, ['수준', '이런 학생에게', '하는 일'].map(x => h('th', {}, x)))), h('tbody', {}, [['눌러 보기', '그림 하나에 눈길을 주거나 손을 뻗는 것부터 배우는 학생', '큰 그림을 누르면 소리와 그림이 바뀝니다. 고르기는 없습니다.'], ['고르기', '그림 두세 개 가운데 하나를 가리킬 수 있는 학생', '짧은 물음을 듣고 그림을 고릅니다.'], ['생활에서 해 보기', '고르기를 거의 혼자 하는 학생', '실제 장면에서 할 일을 차례로 고릅니다.']].map(r => h('tr', {}, h('th', {}, r[0]), h('td', {}, r[1]), h('td', {}, r[2])))))),
+      h('h2', {}, '3. 수준 고르기'), h('div', { class: 'cscroll', tabindex: '0', role: 'region', 'aria-label': '수준 고르기 표' }, h('table', {}, h('thead', {}, h('tr', {}, ['수준', '이런 학생에게', '하는 일'].map(x => h('th', {}, x)))), h('tbody', {}, [['눌러 보기', '그림 하나에 눈길을 주거나 손을 뻗는 것부터 배우는 학생', '큰 그림을 누르면 소리와 그림이 바뀝니다. 고르기는 없습니다.'], ['고르기', '그림 두세 개 가운데 하나를 가리킬 수 있는 학생', '짧은 물음을 듣고 그림을 고릅니다.'], ['생활에서 해 보기', '고르기를 거의 혼자 하는 학생', '실제 장면에서 할 일을 차례로 고릅니다.'], ['화면에서 해 보기', '휴대폰이나 태블릿을 스스로 쓰기 시작한 학생', '진짜처럼 생긴 연습 화면에서 닫기, 거절하기, 화면 끄기, 어른에게 보이기를 직접 누릅니다. 인터넷이나 진짜 AI에는 이어지지 않습니다.']].map(r => h('tr', {}, h('th', {}, r[0], r[0] === LEV[4] ? [' ', NEW()] : ''), h('td', {}, r[1]), h('td', {}, r[2])))))),
+      h('h2', {}, '어린이와 청소년 ', NEW()), h('p', {}, '배우는 내용은 같고 그림과 상황이 나이에 맞게 바뀝니다. 중·고등학생에게는 맞춤 정하기에서 “청소년”을 골라 주세요. 아르바이트, 주문 기계, 대화방처럼 그 나이에 겪는 일이 나옵니다.'),
       h('h2', {}, '4. 도움이 나오는 차례'), h('ol', {}, ['기다립니다. 기다리는 시간은 학생마다 정합니다.', '말로 힌트를 줍니다.', '보기가 셋이면 하나를 줄입니다.', '맞는 그림을 보여 주고 함께 누릅니다.'].map(x => h('li', {}, x))), h('p', {}, '학생이 “도와주세요”를 누르면 기다리지 않고 바로 다음 도움이 나옵니다. 틀려도 틀렸다는 소리나 표시는 나오지 않습니다. 손을 잡고 도와주셨다면 맞힌 뒤에 나오는 “손을 잡고 도왔어요”를 눌러 주세요. 그래야 기록이 정확합니다.')), '');
   }
   // 학생 맞춤
   function setting(id) {
-    const c = conf(id), O = [['수준', 'lv', [[1, '눌러 보기'], [2, '고르기'], [3, '생활에서 해 보기']], '한 단계 낮은 데서 시작해 성공을 먼저 겪게 해 주세요.'], ['보기 수', 'n', [[2, '두 개'], [3, '세 개']], '두 개면 짐작으로도 절반은 맞습니다. 익숙해지면 세 개로 늘리세요.'], ['가르치는 방법', 'mode', [['first', '처음 배우기'], ['solo', '혼자 해 보기']], '처음 배우기는 앞 절반에서 답을 먼저 보여 줍니다. 혼자 해 보기는 기다린 뒤에 돕습니다.'], ['기다리는 시간', 'w', [[5, '5초'], [10, '10초'], [20, '20초'], [0, '저절로 돕지 않기']], '반응이 느린 학생에게는 길게 주세요. 단추 하나로 하기를 켜면 저절로 더 기다립니다.'], ['한 번에 하는 양', 'cnt', [[4, '짧게'], [8, '길게']], '짧게는 3~4번, 길게는 6~9번입니다.'], ['보여 주기 그림', 'story', [[1, '먼저 보기'], [0, '건너뛰기']], '그림 네 장으로 오늘 배울 것을 먼저 봅니다.'], ['소리로 읽기', 'voice', [[1, '켜기'], [0, '끄기']], '물음과 보기를 차례로 읽습니다. 이 기기의 한국어 목소리를 씁니다. 소리에 예민한 학생은 꺼 주세요.'], ['오늘 할 주제', 'today', [[-1, '학생이 고르기'], ...CARE.map((x, i) => [i, x.t])], '정해 두면 “지금, 다음” 그림이 나옵니다.']];
-    const box = h('div', { class: 'csets' }), draw = () => box.replaceChildren(...O.map(([t, k, L, tip]) => h('div', { role: 'group', 'aria-label': t }, h('h2', {}, t), h('div', { class: 'row' }, L.map(([v, n]) => h('button', { 'data-c': k + v, 'aria-pressed': String(c[k] === v), onclick: () => { c[k] = v; D.st[id] = { ...c }; save(); draw(); box.querySelector(`[data-c="${k + v}"]`).focus(); } }, n))), h('p', { class: 'quiet' }, tip)))); draw();
+    const c = conf(id), O = [['나이에 맞는 모습', 'age', [['k', '어린이'], ['t', '청소년']], '그림 속 사람과 문제의 상황이 바뀝니다. 어려운 정도는 아래 수준에서 따로 정합니다.', 1], ['수준', 'lv', LEV.slice(1).map((x, i) => [i + 1, x]), '한 단계 낮은 데서 시작해 성공을 먼저 겪게 해 주세요. 화면에서 해 보기는 휴대폰처럼 생긴 연습 화면입니다.', 1], ['보기 수', 'n', [[2, '두 개'], [3, '세 개']], '두 개면 짐작으로도 절반은 맞습니다. 익숙해지면 세 개로 늘리세요.'], ['가르치는 방법', 'mode', [['first', '처음 배우기'], ['solo', '혼자 해 보기']], '처음 배우기는 앞 절반에서 답을 먼저 보여 줍니다. 혼자 해 보기는 기다린 뒤에 돕습니다. 고르기에서 처음 배우기는 여덟 문제만 되풀이하고, 혼자 해 보기는 모든 문제에서 날마다 다르게 냅니다. 도움받은 문제는 다시 나옵니다.'], ['기다리는 시간', 'w', [[5, '5초'], [10, '10초'], [20, '20초'], [0, '저절로 돕지 않기']], '반응이 느린 학생에게는 길게 주세요. 단추 하나로 하기를 켜면 저절로 더 기다립니다.'], ['한 번에 하는 양', 'cnt', [[4, '짧게'], [8, '길게']], '짧게는 3~4번, 길게는 6~9번입니다. 화면에서 해 보기는 늘 4번입니다.'], ['보여 주기 그림', 'story', [[1, '먼저 보기'], [0, '건너뛰기']], '그림 네 장으로 오늘 배울 것을 먼저 봅니다.'], ['소리로 읽기', 'voice', [[1, '켜기'], [0, '끄기']], '물음과 보기를 차례로 읽습니다. 이 기기의 한국어 목소리를 씁니다. 소리에 예민한 학생은 꺼 주세요.'], ['오늘 할 주제', 'today', [[-1, '학생이 고르기'], ...CARE.map((x, i) => [i, x.t])], '정해 두면 “지금, 다음” 그림이 나옵니다.']];
+    const box = h('div', { class: 'csets' }), draw = () => box.replaceChildren(...O.map(([t, k, L, tip, nw]) => h('div', { role: 'group', 'aria-label': t }, h('h2', {}, t, nw ? [' ', NEW()] : ''), h('div', { class: 'row' }, L.map(([v, n]) => h('button', { 'data-c': k + v, 'aria-pressed': String(c[k] === v), onclick: () => { c[k] = v; D.st[id] = { ...c }; save(); draw(); box.querySelector(`[data-c="${k + v}"]`).focus(); } }, n))), h('p', { class: 'quiet' }, tip)))); draw();
     show(`${WHO[id]} 맞춤`, top(link('#care/t', '선생님 화면')), main(h('div', { class: 'chead' }, art('plain ' + id), h('h1', {}, `${WHO[id]} 맞춤 정하기`)), box, h('p', {}, '글자 크기, 또렷한 색, 스위치 하나로 하기는 위쪽의 “나에게 맞게”에서 정합니다. 그 설정은 이 기기를 쓰는 모두에게 적용됩니다.'), h('div', { class: 'row' }, link('#care/s/' + id, '학생 화면 열기', 'btn'), link('#care/log/' + id, '기록 보기', 'btn plain'))), '');
   }
   // 기록: 시도 하나하나를 어떤 도움으로 했는지 보여 준다
   function log(id) {
     const L = D.log.filter(l => l.s === id && CARE[l.t] && l.at.length), G = [...new Set(L.map(l => l.t + '-' + l.l))].sort();
-    const csv = () => { const R = [['그림', '날짜', '주제', '수준', '가르친 방법', '혼자', '말 힌트', '보기 줄이기', '시범', '어른이 함께', '한 수', '쉬기', '도중에 그만둠'], ...L.map(l => [WHO[id], day(l.d), CARE[l.t].t, LEV[l.l], l.m === 'first' ? '처음 배우기' : '혼자 해 보기', ...HELP.map((_, i) => l.at.filter(x => x === i).length), l.at.length, l.rest, l.end ? '예' : ''])], u = URL.createObjectURL(new Blob(['\ufeff' + R.map(r => r.join(',')).join('\r\n')], { type: 'text/csv' })); h('a', { href: u, download: `차근차근-${WHO[id]}.csv` }).click(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
+    const csv = () => { const R = [['그림', '날짜', '주제', '모습', '수준', '가르친 방법', '혼자', '말 힌트', '보기 줄이기', '시범', '어른이 함께', '한 수', '쉬기', '도중에 그만둠'], ...L.map(l => [WHO[id], day(l.d), CARE[l.t].t, l.a === 't' ? '청소년' : '어린이', LEV[l.l], l.m === 'first' ? '처음 배우기' : '혼자 해 보기', ...HELP.map((_, i) => l.at.filter(x => x === i).length), l.at.length, l.rest, l.end ? '예' : ''])], u = URL.createObjectURL(new Blob(['\ufeff' + R.map(r => r.join(',')).join('\r\n')], { type: 'text/csv' })); h('a', { href: u, download: `차근차근-${WHO[id]}.csv` }).click(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
     let sure = false; const wipe = h('button', { class: 'small', onclick: () => { if (!sure) { sure = true; wipe.textContent = '정말 지우기 (되돌릴 수 없습니다)'; return; } D.log = D.log.filter(l => l.s !== id); delete D.st[id]; save(); location.hash = '#care/t'; } }, '이 그림의 기록 지우기');
     show(`${WHO[id]} 기록`, top(link('#care/t', '선생님 화면'), link('#care/set/' + id, '맞춤')), main(h('div', { class: 'chead' }, art('plain ' + id), h('h1', {}, `${WHO[id]} 기록`)),
       !L.length ? h('p', {}, '아직 연습한 기록이 없습니다.') : [h('p', { class: 'ckeyrow' }, HELP.map((x, i) => h('span', {}, h('i', { class: 'cm m' + i }, MARK[i]), ' ' + x))), G.map(g => { const [t, l] = g.split('-').map(Number), S = L.filter(x => x.t === t && x.l === l), ok = reached(id, t, l);
         return h('section', { class: 'clog' }, h('h2', {}, `${CARE[t].t}: ${LEV[l]}`), h('div', { class: 'cscroll', tabindex: '0', role: 'region', 'aria-label': '연습 기록 표' }, h('table', {}, h('thead', {}, h('tr', {}, ['날짜', '한 번 한 번', '혼자 한 수', '방법'].map(x => h('th', {}, x)))), h('tbody', {}, S.slice(-12).map(x => h('tr', {}, h('th', {}, day(x.d)), h('td', {}, h('span', { class: 'cms', role: 'img', 'aria-label': x.at.map(v => HELP[v]).join(', ') }, x.at.map(v => h('i', { class: 'cm m' + v }, MARK[v])))), h('td', {}, `${x.at.length}번 가운데 ${solo(x)}번`), h('td', {}, (x.m === 'first' ? '처음 배우기' : '혼자 해 보기') + (x.end ? ', 도중에 그만둠' : '') + (x.rest ? `, 쉬기 ${x.rest}번` : ''))))))),
-          h('p', { class: ok ? 'cok' : 'quiet' }, ok ? (l === 1 ? '기준에 닿았습니다. 다른 기기나 다른 그림에서도 누르는지 보고, 고르기로 넘어가 보세요.' : l === 2 ? '기준에 닿았습니다. 보기를 셋으로 늘리거나 생활에서 해 보기로 넘어가 보세요.' : '기준에 닿았습니다. 이제 진짜 생활에서 하는지 살펴보세요.') : '기준: “혼자 해 보기”로 서로 다른 날 두 번 이어서, 열에 여덟은 도움 없이. 학생에게 맞게 바꾸어 보셔도 됩니다.'),
-          h('details', {}, h('summary', {}, '개별화교육계획 목표 문장 보기'), h('p', {}, `${l === 1 ? '큰 그림 하나를 보여 주면' : l === 2 ? `그림 ${conf(id).n === 3 ? '세' : '두'} 개와 짧은 물음을 주면` : '생활 장면을 그림으로 주면'}, ${CARE[t].goal[l - 1]}. 열 번 가운데 여덟 번 이상을 도움 없이 하며, 서로 다른 날 두 번 이어서 보인다.`))); }),
+          h('p', { class: ok ? 'cok' : 'quiet' }, ok ? (l === 1 ? '기준에 닿았습니다. 다른 기기나 다른 그림에서도 누르는지 보고, 고르기로 넘어가 보세요.' : l === 2 ? '기준에 닿았습니다. 보기를 셋으로 늘리거나 생활에서 해 보기로 넘어가 보세요.' : l === 3 ? '기준에 닿았습니다. 휴대폰을 쓰는 학생이면 화면에서 해 보기로 넘어가고, 진짜 생활에서도 하는지 살펴보세요.' : '기준에 닿았습니다. 이제 학생의 진짜 기기에서도 멈추고 보여 주는지 곁에서 살펴보세요.') : '기준: “혼자 해 보기”로 서로 다른 날 두 번 이어서, 열에 여덟은 도움 없이. 학생에게 맞게 바꾸어 보셔도 됩니다.'),
+          h('details', {}, h('summary', {}, '개별화교육계획 목표 문장 보기'), h('p', {}, `${l === 1 ? '큰 그림 하나를 보여 주면' : l === 2 ? `그림 ${conf(id).n === 3 ? '세' : '두'} 개와 짧은 물음을 주면` : l === 3 ? '생활 장면을 그림으로 주면' : '휴대폰 모양의 연습 화면을 주면'}, ${CARE[t].goal[l - 1]}. 열 번 가운데 여덟 번 이상을 도움 없이 하며, 서로 다른 날 두 번 이어서 보인다.`))); }),
         h('div', { class: 'row noprint' }, h('button', { onclick: () => print() }, '기록 인쇄하기'), h('button', { onclick: csv }, '표 파일로 저장하기'), wipe), h('p', { class: 'quiet' }, '화면에서 누른 것만 기록합니다. 생활에서 실제로 하는지는 선생님이 보고 적어 주세요. 그림 카드 인쇄에 관찰 기록표가 있습니다.')]), '');
   }
   // 수업 안내
@@ -1915,12 +2219,12 @@ const CAREVIEW = ({ show, top, link }) => {
   const TALKP = [['class adult say:네', '도와주세요'], ['room chair', '쉬고 싶어요'], ['plain speaker', '다시 말해 주세요'], ['plain say:네', '네'], ['plain say:아니요', '아니요'], ['plain say:몰라요', '모르겠어요'], ['plain heart', '좋아요'], ['plain hand', '싫어요'], ['plain stop', '멈춰요'], ['plain off', '꺼 주세요'], ['plain adult', '같이 봐 주세요'], ['plain say:다_했어요', '다 했어요']];
   const cards = L => h('div', { class: 'cprint' }, L.map(([p, t]) => h('div', {}, art(p), h('b', {}, t)))), printTop = (...a) => [top(link('#care/t', '선생님 화면'), ...a)], pbtn = () => h('p', { class: 'noprint' }, h('button', { class: 'main', onclick: () => print() }, '인쇄하기'));
   const boardP = () => show('의사소통판', printTop(), main(h('div', { class: 'noprint' }, h('h1', {}, '의사소통판'), h('p', {}, '말 대신 그림을 가리켜 뜻을 전합니다. 두꺼운 종이에 인쇄해 책상에 붙이거나, 한 칸씩 오려 고리에 끼워 씁니다. 화면에서 누르면 소리가 납니다.'), pbtn()), h('div', { class: 'cprint' }, TALKP.map(([p, t]) => h('button', { onclick: () => Fit.speak(t) }, art(p), h('b', {}, t))))), '');
-  const printP = i => { const d = CARE[i], seen = new Set(), W = [...d.pick.map(x => x[2]), ...d.life.flatMap(l => l.s.map(x => x[2])), ...d.press.map(x => [x[0], x[1]]), ...d.pick.flatMap(x => x[3])].filter(x => !seen.has(x[1]) && !seen.has(x[0]) && seen.add(x[1]) && seen.add(x[0])).slice(0, 12);
-    show(`${d.t} 그림 카드`, printTop(link('#care/guide/' + i, '수업 안내')), main(h('div', { class: 'noprint' }, h('h1', {}, `${d.t}: 인쇄 자료`), h('p', {}, '세 쪽입니다. 보여 주기 그림, 오려 쓰는 그림 카드, 관찰 기록표와 집에 보내는 말입니다.'), pbtn()),
+  const printP = i => { const d = CARE[i], pick = teen ? d.pool.t : d.pick, seen = new Set(), W = [...pick.slice(0, 8).map(x => x[2]), ...(teen ? d.lifeT : d.life).flatMap(l => l.s.map(x => x[2])), ...d.press.map(x => [x[0], x[1]]), ...pick.flatMap(x => x[3])].filter(x => !seen.has(x[1]) && !seen.has(x[0]) && seen.add(x[1]) && seen.add(x[0])).slice(0, 12);
+    show(`${d.t} 그림 카드`, printTop(link('#care/guide/' + i, '수업 안내')), main(h('div', { class: 'noprint' }, h('h1', {}, `${d.t}: 인쇄 자료`), h('p', {}, '세 쪽입니다. 보여 주기 그림, 오려 쓰는 그림 카드, 관찰 기록표와 집에 보내는 말입니다.'), h('p', {}, link(`#care/print/${i}${teen ? '' : '/teen'}`, teen ? '어린이 그림으로 바꾸기' : '청소년 그림으로 바꾸기', 'btn plain small')), pbtn()),
       h('section', { class: 'csheet' }, h('h2', {}, d.t), h('ol', { class: 'cstory' }, d.story.map(([p, t]) => h('li', {}, art(p), h('b', {}, t)))), h('p', { class: 'ckey' }, d.key)), h('section', { class: 'csheet' }, h('h2', {}, '그림 카드'), cards(W)),
       h('section', { class: 'csheet' }, h('h2', {}, '생활에서 관찰하기'), h('p', {}, '혼자 ●, 말 힌트 말, 보기 줄이기 줄, 시범 시, 어른이 함께 함'), h('table', { class: 'cobs' }, h('thead', {}, h('tr', {}, ['날짜', '어디에서', '무슨 일이 있었나', '도움'].map(x => h('th', {}, x)))), h('tbody', {}, [...Array(7)].map(() => h('tr', {}, [0, 1, 2, 3].map(() => h('td', {})))))), h('h2', {}, '집에 보내는 말'), h('p', { class: 'chome' }, '요즘 “' + d.key + '”를 배우고 있습니다. ' + d.home))), ''); };
 
-  return () => { stop(); const [, a, b, x] = decodeURIComponent(location.hash.slice(1)).split('/'), who = Object.hasOwn(WHO, b || ''), i = +b;
+  return () => { stop(); const [, a, b, x] = decodeURIComponent(location.hash.slice(1)).split('/'), who = Object.hasOwn(WHO, b || ''), i = +b; teen = a === 'print' ? x === 'teen' : who && (a === 's' || a === 'go') && conf(b).age === 't';
     if (a === 't') return teacher(); if (a === 'board') return boardP(); if (a === 'guide' && CARE[i]) return guide(i); if (a === 'print' && CARE[i]) return printP(i);
     if (who && a === 's') return board(b); if (who && a === 'set') return setting(b); if (who && a === 'log') return log(b); if (who && a === 'go' && CARE[+x]) return run(b, +x); return start(); };
 };
