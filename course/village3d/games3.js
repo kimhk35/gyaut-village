@@ -16,7 +16,7 @@ async function errand(K) {
     K.phase = 'go'; G0(true); K.view(0, 13, 5.4, { tall: 3.4, follow: M, lim: 3 }); K.at(-5.4, 11.4, 1.2); const R = []; let bad = 0;
     for (const [i, j] of J.entries()) { const p = S[i], m = set[i]; let say, ok = true, how = MODE[m][0];
       await K.go(M, p.x + (p.x > 2 ? -1.35 : 1.35), p.z - .5, 5); M.look = p;
-      if (m === 0) { let stop = false; if (j.self[1]) { let hit; const tap = new Promise(r => { hit = r; }); K.tell(j.go, 6, M); K.deck([['✋ 멈춰!', () => { stop = true; hit(); }, { k: 'stop' }]]); await Promise.race([K.wait(cb.easy ? 5 : 4), tap]); K.deck([]); K.quiet(); } say = stop ? w('멈췄어요! 이건 먼저 물어볼 일이었네요.', '멈췄습니다. 먼저 물어야 할 일이었습니다.') : j.self[0]; ok = stop || !j.self[1]; if (stop) how += ', 사람이 멈춤'; }
+      if (m === 0) { let stop = false; if (j.self[1]) { let hit; const tap = new Promise(r => { hit = r; }); K.tell(j.go, 6, M); K.deck([['✋ 멈춰!', () => { stop = true; hit(); }, { k: 'stop' }]]); cb.point?.(K.G.low.querySelector('button')); await Promise.race([K.wait(cb.list?.() ? 15 : cb.easy ? 5 : 4), tap]); K.deck([]); K.quiet(); } say = stop ? w('멈췄어요! 이건 먼저 물어볼 일이었네요.', '멈췄습니다. 먼저 물어야 할 일이었습니다.') : j.self[0]; ok = stop || !j.self[1]; if (stop) how += ', 사람이 멈춤'; }
       else if (m === 1) { const a = await K.ask(M, j.ask[0], [[w('응, 그렇게 해', '허락하기'), 1, '👍'], [w('잠깐, 안 돼', '허락하지 않기'), 0, '✋']]); ok = a === j.ask[1]; say = j.ask[ok ? 2 : 3]; how += a ? ', 허락함' : ', 허락하지 않음'; }
       else { say = j.no[0]; ok = !j.no[1]; }
       ok ? K.sfx.good() : K.sfx.hmm(); await K.say(M, say); M.look = null; K.put(K.PROP.lantern(ok ? '#ffd25a' : '#a9a59a', .8, ok), p.x + (p.x > 2 ? 1 : -1), p.z + .2); if (!ok) bad++; R.push([j, how, say, ok]); }

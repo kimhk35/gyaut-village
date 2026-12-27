@@ -14,6 +14,7 @@
 - 유치원 놀이: 글 `course/tales0.js`, 놀이 `course/village3d/games2.js`. 덤 수업 둘(13 스스로 일하는 AI, 14 마을 지식 지도)은 다섯 수준 모두 `course/plus.js`와 `course/village3d/games3.js`에 있고, 17주 시간표와 따로 연다(`#학교급/plus`).
 - 중학교 놀이: 글 `course/tales2.js`, 놀이 `course/village3d/games4.js`(자료는 `units`의 실험, 셈은 `core.js`를 그대로 씁니다).
 - 고등학교 놀이: 글 `course/tales3.js`, 놀이 `course/village3d/games5.js`(휴대폰에서는 화면판과 같은 내용을 위쪽에 글로 보여 줍니다).
+- 나에게 맞게: `course/fit.js`(글자 크기, 읽어 주기, 또렷한 색, 움직임 줄이기, 번호 단추로 마을 놀이 하기, 단추 하나로 하기). 쉬운 길: `course/easy.js`(초3~6과 화면), `easy1.js`(유치원, 초1~2), `easy2.js`(중·고). 점검은 `course/easy.walk.mjs`를 `path`, `one`, `fit`, 그리고 `lv <학교급>`으로 나란히 돌립니다. 마을 놀이는 `course/games.walk.mjs`를 `LIST=1`(번호 단추만)이나 `SCAN=1`(스페이스 하나만)로 돌려 봅니다.
 - `src/`: 110가지 판 원본과 그림, 글꼴
 - `teaser/`: 영상을 만드는 코드와 3D 부품
 - `art-src/`: 그림 원본

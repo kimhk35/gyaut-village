@@ -12,7 +12,7 @@ const CDO = [
 ];
 const DECK = ({ LV, TITLE, mem, save, show, top, link, mixed, go }) => {
   const own = k => { mem[k] = mem[k] || {}; return (mem[k].cards = mem[k].cards || {}); }, soft = k => k !== 'b' && k !== 'f', fixq = k => soft(k) ? '더 알맞게 고친 말은 어느 것일까요?' : '더 알맞게 고친 말은 어느 것입니까?';
-  const all = Array.from({ length: 14 }, (_, n) => [0, 1, 2, 3, 4].map(i => `${n + 1}-${i + 1}`)).flat(), still = () => matchMedia('(prefers-reduced-motion:reduce)').matches, raw = (c, s) => { const e = h('div', { class: c }); e.innerHTML = s; return e; }, two = c => c.split('-').map(Number), nm = n => n > 12 ? `덤 수업 ${n - 12}` : `${n}차시`, nn = n => n > 12 ? '덤' + (n - 12) : n;
+  const all = Array.from({ length: 14 }, (_, n) => [0, 1, 2, 3, 4].map(i => `${n + 1}-${i + 1}`)).flat(), still = Fit.still, raw = (c, s) => { const e = h('div', { class: c }); e.innerHTML = s; return e; }, two = c => c.split('-').map(Number), nm = n => n > 12 ? `덤 수업 ${n - 12}` : `${n}차시`, nn = n => n > 12 ? '덤' + (n - 12) : n;
   const pick = (k, now) => { const P = all.filter(c => !own(k)[c] && c !== now), Q = P.length ? P : all.filter(c => c !== now); return Q[Math.floor(Math.random() * Q.length)]; };
   const corner = (n, i, b) => { const e = raw('idx' + (b ? ' low' : ''), `<b>${nn(n)}</b>${CART.MARK[i]}`); e.setAttribute('aria-hidden', 'true'); return e; };
   const askOf = (k, d, i) => i === 1 ? fixq(k) : d.q;

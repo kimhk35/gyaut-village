@@ -11,7 +11,7 @@ const picker = (label, vals, get, set, show = v => v) => h('div', { class: 'pick
 const table = (head, rows) => h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map(x => h('th', {}, x)))), h('tbody', {}, rows.map(r => h('tr', { class: r.cls || '' }, r.map(x => h('td', {}, x)))))));
 
 const young = () => LEVEL === 'seed' || LEVEL === 's1';
-const sayBtn = (get, label = '읽어 주기') => young() ? h('button', { class: 'small read', onclick: () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(get()); u.lang = 'ko-KR'; u.rate = .9; const v = speechSynthesis.getVoices().find(x => x.lang.startsWith('ko')); if (v) u.voice = v; speechSynthesis.speak(u); } catch {} } }, label) : '';
+const sayBtn = (get, label = '읽어 주기') => h('button', { class: 'small read', onclick: () => Fit.speak(get()) }, label);
 const LABS = {
   sort(L, api) {
     let n = 0; const got = L.bins.map(() => []), root = h('div'), fb = h('div', { role: 'status' });
