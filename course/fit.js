@@ -1,8 +1,8 @@
 // 나에게 맞게: 글자 크기, 읽어 주기, 색, 움직임, 단추 하나로 하기. 누구나 고르고 이 기기에만 남는다. 장애 이름은 묻지 않는다
 // 수업 기록(gyaut-course-1)과 따로 둔다: 기록을 지우거나 옮겨도 이 설정은 그대로다
 const Fit = (() => {
-  const KEY = 'gyaut-fit-1', R = document.documentElement, S = { fs: 0, rate: .9, auto: 0, clear: 0, calm: 0, mute: 0, scan: 0, walk: 0, easy: 0 };
-  const OPT = [['글자 크기', 'fs', [['보통', 0], ['크게', 1], ['아주 크게', 2]]], ['읽어 주는 빠르기', 'rate', [['느리게', .65], ['보통', .9]]], ['화면이 바뀌면 저절로 읽기', 'auto', [['끄기', 0], ['켜기', 1]]], ['또렷한 색', 'clear', [['끄기', 0], ['켜기', 1]]], ['움직임 줄이기', 'calm', [['끄기', 0], ['켜기', 1]]], ['놀이 소리', 'mute', [['켜기', 0], ['끄기', 1]]], ['쉬운 길 먼저 보기', 'easy', [['끄기', 0], ['켜기', 1]], '짧은 글과 그림으로 해요. 모든 학교급에 있어요.'], ['마을 놀이', 'walk', [['걸어서 하기', 0], ['번호 단추로 하기', 1]], '걷지 않고, 아래에 나온 번호 단추를 골라요.'], ['단추 하나로 하기', 'scan', [['끄기', 0], ['천천히', 5000], ['보통', 3000]], '주황 테두리가 옮겨 다녀요. 스페이스 키를 누르면 골라져요. 마을 놀이도 돼요.']];
+  const KEY = 'gyaut-fit-1', R = document.documentElement, S = { fs: 0, rate: .9, auto: 0, clear: 0, calm: 0, mute: 0, scan: 0, walk: 0, easy: 0, dwell: 0 };
+  const OPT = [['글자 크기', 'fs', [['보통', 0], ['크게', 1], ['아주 크게', 2]]], ['읽어 주는 빠르기', 'rate', [['느리게', .65], ['보통', .9]]], ['화면이 바뀌면 저절로 읽기', 'auto', [['끄기', 0], ['켜기', 1]]], ['또렷한 색', 'clear', [['끄기', 0], ['켜기', 1]]], ['움직임 줄이기', 'calm', [['끄기', 0], ['켜기', 1]]], ['놀이 소리', 'mute', [['켜기', 0], ['끄기', 1]]], ['쉬운 길 먼저 보기', 'easy', [['끄기', 0], ['켜기', 1]], '짧은 글과 그림으로 해요. 모든 학교급에 있어요.'], ['마을 놀이', 'walk', [['걸어서 하기', 0], ['번호 단추로 하기', 1]], '걷지 않고, 아래에 나온 번호 단추를 골라요.'], ['단추 하나로 하기', 'scan', [['끄기', 0], ['천천히', 5000], ['보통', 3000]], '주황 테두리가 옮겨 다녀요. 스페이스 키를 누르면 골라져요. 마을 놀이도 돼요.'], ['머무르면 눌리기', 'dwell', [['끄기', 0], ['1.5초', 1500], ['2.5초', 2500]], '마우스나 눈으로 움직이는 기기를 단추 위에 가만히 두면 눌려요. 마을 놀이는 번호 단추로 해요.']];
   try { const o = JSON.parse(localStorage.getItem(KEY)) || {}; for (const [, k, L] of OPT) if (L.some(x => x[1] === o[k])) S[k] = o[k]; } catch {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }, still = () => !!S.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
   // 읽어 주기: 긴 글은 문장마다 끊어 이어 읽는다
@@ -20,7 +20,15 @@ const Fit = (() => {
   const point = e => { if (S.scan && e) { mark(e); beat(); } };
   addEventListener('keydown', e => { if (!S.scan || (e.key !== ' ' && e.key !== 'Enter') || typing()) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; if (!cur?.isConnected) { mark(spots()[0] || null); return; } const c = cur; c.click(); beat(); if (!c.isConnected) mark(spots()[0] || null); }, true);
   addEventListener('keyup', e => { if (S.scan && (e.key === ' ' || e.key === 'Enter') && !typing()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-  const look = () => { R.classList.toggle('fs1', S.fs === 1); R.classList.toggle('fs2', S.fs === 2); R.classList.toggle('clear', !!S.clear); R.classList.toggle('calm', !!S.calm); navH(); beat(); };
+  // 머무르면 눌리기: 진짜로 움직여 들어온 단추만 센다. 화면이 바뀌어 저절로 밑에 온 단추나 방금 누른 단추는 이어서 눌리지 않는다
+  const DW = 'button:not(:disabled),a[href],summary,input[type=checkbox],input[type=radio]'; let dw = null, dT, dO = 0, used = null, cool = 0, mx = -1, my = -1, cx = 0, cy = 0;
+  const lift = () => { clearTimeout(dT); clearTimeout(dO); dO = 0; dw?.classList.remove('dwell'); dw = null; };
+  const press = () => { const e = dw, u = document.elementFromPoint(cx, cy)?.closest(DW); lift(); if (!e?.isConnected || u !== e) return; used = e; cool = Date.now() + 1000; e.click(); };
+  addEventListener('pointermove', e => { if (!S.dwell || e.pointerType === 'touch' || (e.screenX === mx && e.screenY === my)) return; mx = e.screenX; my = e.screenY; cx = e.clientX; cy = e.clientY; const t = e.target.closest?.(DW) || null; if (t !== used) used = null;
+    if (t && t === dw) { clearTimeout(dO); dO = 0; return; } if (dw && !t) { dO ||= setTimeout(lift, 250); return; } // 손이나 눈이 살짝 벗어난 것은 봐준다
+    lift(); if (!t || t === used) return; dw = t; const go = () => { t.style.setProperty('--dw', S.dwell + 'ms'); t.classList.add('dwell'); dT = setTimeout(press, S.dwell); }, rest = cool - Date.now(); rest > 0 ? dT = setTimeout(go, rest) : go(); } /* 방금 누른 뒤에는 잠깐 쉬었다가 재기 시작한다 */, { passive: true, capture: true });
+  addEventListener('pointerdown', () => { lift(); cool = Date.now() + 1000; }, true); document.addEventListener('pointerleave', lift); addEventListener('blur', lift);
+  const look = () => { if (!S.dwell) lift(); R.classList.toggle('fs1', S.fs === 1); R.classList.toggle('fs2', S.fs === 2); R.classList.toggle('clear', !!S.clear); R.classList.toggle('calm', !!S.calm); navH(); beat(); };
   const on = []; const set = (k, v) => { S[k] = v; keep(); look(); };
   function open() {
     if (document.querySelector('dialog.fitbox')) return; const back = document.activeElement, was = S.easy, box = h('dialog', { class: 'fitbox', 'aria-labelledby': 'fith' }), body = h('div', { class: 'fits' }), shut = () => box.close();
