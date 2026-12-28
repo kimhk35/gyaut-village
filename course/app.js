@@ -39,16 +39,24 @@
     const box = h('div', { class: 'film', role: 'dialog', 'aria-modal': 'true', 'aria-label': '소개 영상' }, vd, h('div', { class: 'row' }, snd, skip)); vd.muted = !loud; vd.addEventListener('ended', bye); vd.addEventListener('click', () => { if (vd.paused) vd.play(); else vd.pause(); }); addEventListener('keydown', esc); addEventListener('hashchange', bye); box.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === skip ? snd : skip).focus(); } });
     mem.intro = 1; save(); document.body.append(box); skip.focus(); vd.play().catch(() => {});
   }
+  // 방문자 수: 웹판에만 있는 meta visits 가 있을 때만. 기기 하나를 하루 한 번 세고, 숫자 말고는 아무것도 보내지 않는다
+  const VISIT = document.querySelector('meta[name=visits]'), visitN = VISIT && (async () => {
+    const [u, key] = VISIT.content.split(' '), day = new Date(Date.now() + 324e5).toISOString().slice(0, 10), K = 'gyaut-visit-1'; let add = !navigator.webdriver; try { add = add && localStorage.getItem(K) !== day; } catch { add = false; }
+    const r = await fetch(u, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: JSON.stringify({ add_one: add }), referrerPolicy: 'no-referrer', credentials: 'omit' }), n = r.ok ? await r.json() : null; if (!Number.isFinite(n)) return null; if (add) try { localStorage.setItem(K, day); } catch {} return n;
+  })().catch(() => null); let counted = false;
+  const visits = () => { if (!VISIT) return ''; const b = h('b', {}, '0'), box = h('p', { class: 'visits', hidden: true }, '방문자 ', b), put = n => { b.textContent = Math.round(n).toLocaleString('ko-KR'); };
+    visitN.then(n => { if (n === null) return; box.hidden = false; if (counted || Fit.still()) { counted = true; return put(n); } let t0 = 0; const f = t => { t0 = t0 || t; const x = Math.min(1, (t - t0) / 1400); put(n * (1 - (1 - x) ** 3)); if (x < 1 && box.isConnected) requestAnimationFrame(f); }; const go = () => { if (!box.isConnected) return; if (document.querySelector('.film')) return void setTimeout(go, 300); counted = true; requestAnimationFrame(f); }; go(); }); return box; };
+  const told = () => VISIT ? '방문자 수를 세는 신호만 보냅니다. ' : '';
   function home() {
     const v = village(); if (!v) return homeFlat();
-    show('시작', h('main', { class: 'home world' }, v.el, h('header', { class: 'sky' }, h('h1', {}, '갸웃마을'), h('p', {}, '한 학기 동안, 함께 갸웃')), h('button', { class: 'small seefilm', onclick: () => intro(true) }, '영상 보기'), h('a', { class: 'btn plain small seehelp', href: HELP + 'student.html' }, '사용법'), Fit.button('small seefit'),
-      h('div', { class: 'gate' }, h('div', { class: 'askrow' }, h('p', { class: 'ask1' }, '어느 길로 갈까요?'), h('a', { class: 'btn plain small tokeep', href: '#keep' }, '이어 하기'), h('a', { class: 'btn plain small tocare', href: '#care' }, '차근차근 길', isNew() ? h('span', { class: 'new' }, 'NEW') : '')), h('nav', { class: 'posts', 'aria-label': '학교급 고르기' }, Object.entries(LV).map(([k, x]) => h('a', { href: '#' + k, 'data-lv': k }, h('b', {}, x[1]), h('small', {}, `한 번에 ${x[2]}`)))), h('p', { class: 'note1' }, '진짜 AI에 연결하지 않습니다. 적은 글은 이 기기에만 남습니다. ', link('#sources', '출처 보기'))), eyes(v))); v.set({ mode: 'home' }); if (!mem.intro && !Fit.still()) intro(false);
+    show('시작', h('main', { class: 'home world' }, v.el, h('header', { class: 'sky' }, h('h1', {}, '갸웃마을'), h('p', {}, '한 학기 동안, 함께 갸웃')), h('button', { class: 'small seefilm', onclick: () => intro(true) }, '영상 보기'), h('a', { class: 'btn plain small seehelp', href: HELP + 'student.html' }, '사용법'), Fit.button('small seefit'), visits(),
+      h('div', { class: 'gate' }, h('div', { class: 'askrow' }, h('p', { class: 'ask1' }, '어느 길로 갈까요?'), h('a', { class: 'btn plain small tokeep', href: '#keep' }, '이어 하기'), h('a', { class: 'btn plain small tocare', href: '#care' }, '차근차근 길', isNew() ? h('span', { class: 'new' }, 'NEW') : '')), h('nav', { class: 'posts', 'aria-label': '학교급 고르기' }, Object.entries(LV).map(([k, x]) => h('a', { href: '#' + k, 'data-lv': k }, h('b', {}, x[1]), h('small', {}, `한 번에 ${x[2]}`)))), h('p', { class: 'note1' }, '진짜 AI에 연결하지 않습니다. 적은 글은 이 기기에만 남습니다. ', told(), link('#sources', '출처 보기'))), eyes(v))); v.set({ mode: 'home' }); if (!mem.intro && !Fit.still()) intro(false);
   }
   function homeFlat() {
     show('시작', h('main', { class: 'home' }, h('header', {}, h('img', { src: IMG['moa-happy'], alt: '손을 흔드는 모아' }), h('div', {}, h('p', { class: 'brand' }, '갸웃마을'), h('h1', {}, '한 학기 동안, 함께 갸웃'), h('p', {}, '짐작하고, 실험하고, 스스로 정하는 AI 수업입니다. 어느 길로 갈까요?'), h('p', {}, link('#keep', '번호로 이어 하기'), ' · ', link('#care', '차근차근 길')), Fit.button())),
       h('div', { class: 'vale' }, h('img', { src: IMG.village, alt: '집 일곱 채가 있는 갸웃마을' })),
       h('nav', { class: 'levels', 'aria-label': '학교급 고르기' }, Object.entries(LV).map(([k, v]) => h('a', { href: '#' + k, 'data-lv': k }, h('span', { class: 'face' }, h('img', { src: IMG[FACE[k]], alt: '' })), h('span', { class: 'plate' }, h('b', {}, v[1]), h('small', {}, `한 번에 ${v[2]}`))))),
-      h('p', { class: 'quiet' }, '진짜 AI에 연결하지 않습니다. 실험은 이 화면 안에서 셈하고, 적은 글은 이 기기에만 남습니다.')));
+      h('p', { class: 'quiet' }, '진짜 AI에 연결하지 않습니다. 실험은 이 화면 안에서 셈하고, 적은 글은 이 기기에만 남습니다. ', told()), visits()));
   }
   const lastAt = {};
   // 한 차시의 길: 마을 놀이, 실험, 문제, 정리. 한 것만 ✓
